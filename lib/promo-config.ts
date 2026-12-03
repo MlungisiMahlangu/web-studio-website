@@ -1,5 +1,5 @@
 export const BLACK_FRIDAY = {
-  enabled: true,
+  enabled: false,
   campaignId: 'black-friday-2026',
   anchorId: 'black-friday',
   code: 'BLACKFRIDAY2026',
