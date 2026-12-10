@@ -54,28 +54,37 @@ export default function WorkPage() {
         variant="split"
         aside={
           <div className="relative h-[320px] lg:h-[400px]">
-            {portfolioProjects.slice(0, 3).map((project, i) => (
-              <div
-                key={project.slug}
-                className="absolute rounded-xl overflow-hidden shadow-lg border border-line transition-transform duration-500 hover:scale-[1.02] hover:-translate-y-1"
-                style={{
-                  width: i === 0 ? '85%' : i === 1 ? '70%' : '60%',
-                  height: i === 0 ? '100%' : i === 1 ? '75%' : '55%',
-                  left: i === 0 ? '0' : i === 1 ? '15%' : '30%',
-                  top: i === 0 ? '0' : i === 1 ? '10%' : '25%',
-                  zIndex: 3 - i,
-                  transform: `rotate(${i === 0 ? -2 : i === 1 ? 1 : 3}deg)`,
-                }}
-              >
-                <Image
-                  src={`/screenshots/${project.slug}.png`}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-            ))}
+            {/* Fanned slide deck: the front card sits right, the rest fan out left
+                so each back card shows its logo and hero instead of a blank edge. */}
+            {portfolioProjects.slice(0, 3).map((project, i) => {
+              const layout = [
+                { width: '66%', height: '90%', left: '32%', top: '6%', rotate: 3, z: 3 },
+                { width: '66%', height: '90%', left: '16%', top: '3%', rotate: -0.5, z: 2 },
+                { width: '64%', height: '90%', left: '0%', top: '0%', rotate: -4, z: 1 },
+              ][i]
+              return (
+                <div
+                  key={project.slug}
+                  className="absolute rounded-xl overflow-hidden shadow-lg border border-line transition-transform duration-500 hover:scale-[1.02] hover:-translate-y-1"
+                  style={{
+                    width: layout.width,
+                    height: layout.height,
+                    left: layout.left,
+                    top: layout.top,
+                    zIndex: layout.z,
+                    rotate: `${layout.rotate}deg`,
+                  }}
+                >
+                  <Image
+                    src={`/screenshots/${project.slug}.png`}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    className="object-cover object-left-top"
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+              )
+            })}
           </div>
         }
       />
