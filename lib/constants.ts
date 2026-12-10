@@ -688,7 +688,7 @@ export interface PortfolioProject {
   description: string
   technologies: string[]
   liveUrl: string
-  codeUrl: string
+  codeUrl?: string
   cardBg: string
   demo: boolean
   challenge?: string
@@ -750,6 +750,23 @@ export const portfolioProjects: PortfolioProject[] = [
     challenge: 'Give a small Johannesburg gym brand a real store rather than a brochure page — a catalogue customers can browse, filter and search, a checkout that cannot be talked into the wrong total from the browser, and a back office the owner can run the business from without asking a developer to change a price or a photo.',
     approach: 'Built on the Next.js App Router with TypeScript in strict mode and Tailwind CSS, backed by Supabase Postgres, Auth, Storage and row-level security. Prices, delivery and availability are recalculated inside a create_order database function, so the client never decides what an order costs. Cart and wishlist persist through Zustand, forms run on React Hook Form with Zod schemas shared with server actions, and order and status emails go out through Resend. The admin area sits behind its own role check and refreshes over Supabase realtime.',
     features: ['Catalogue filtered by size, colour, collection and price through the URL', 'Product pages with colourways, galleries and related items', 'Tokenised search across names, details and colours', 'Three-step cash-on-delivery checkout with server-side pricing', 'Guest order tracking and cookie-gated order confirmations', 'Admin back office for orders, products, colourways, customers and settings', 'Realtime order updates with a guarded status workflow', 'Direct-to-storage product image uploads and an SEO, sitemap and Google Merchant feed layer'],
+  },
+  {
+    slug: 'ntosifiso-garden',
+    title: 'Ntosifiso Garden',
+    subtitle: 'A bookings-ready website for a youth-owned garden venue in Mpumalanga.',
+    industry: 'Events & hospitality',
+    type: 'Business website with bookings',
+    role: 'Design & development · Client project',
+    description:
+      'An events venue website for Ntosifiso Primary Cooperative, a youth-owned garden in Kwaggafontein, Mpumalanga. A photographic hero slider leads into the venue\'s experiences — weddings, parties, picnics, swimming and braai — with a facilities and gallery showcase, a dated upcoming-events list and a booking enquiry flow that captures the event type, preferred date and guest estimate. LocalBusiness and EventVenue structured data, a Google Maps embed and a pre-filled WhatsApp path tie discovery to enquiries.',
+    technologies: ['Next.js', 'React', 'Tailwind CSS'],
+    liveUrl: 'https://ntosifiso-garden-rosy.vercel.app',
+    cardBg: '#ecefe2',
+    demo: false,
+    challenge: 'Give a rural, youth-owned cooperative a credible, bookable web presence — one that shows the garden at its best, answers the questions visitors ask before booking, and turns interest into dated enquiries the team can follow up on.',
+    approach: 'Built on the Next.js App Router with Tailwind CSS around a shared layout for the experience pages, so weddings, parties, picnics and leisure each get their own page without duplicating markup. The venue\'s photography carries the design through a hero slider and gallery, an upcoming-events list gives visitors a reason to return, and the booking form collects event type, date and guest estimate before the team confirms availability. LocalBusiness and EventVenue structured data, a Google Maps embed, a pre-filled WhatsApp link, a PWA manifest and a sitemap cover discovery and contact.',
+    features: ['Photographic hero slider and gallery', 'Experience pages for weddings, parties, picnics and leisure', 'Facilities showcase', 'Upcoming events listing', 'Booking enquiry form with event type, date and guest estimate', 'LocalBusiness and EventVenue structured data', 'Google Maps embed and pre-filled WhatsApp enquiries', 'Social metadata, PWA manifest and sitemap'],
   },
   {
     slug: 'countryscope',
