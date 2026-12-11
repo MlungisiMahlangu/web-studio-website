@@ -25,12 +25,9 @@ export interface CarePlan {
   whyItsRequired: string
   popular: boolean
   description: string
-  idealFor: string
   inheritsFrom?: string
   features: string[]
-  limitations: string[]
   notes?: string[]
-  supportResponseTarget: string
   emailIncluded: true
   emailMailboxes: number
   storageGb: number
@@ -42,8 +39,8 @@ export const carePlans: CarePlan[] = [
   {
     id: 'essential-website-care',
     name: 'Essential Website Care',
-    priceMonthly: 199,
-    priceLabel: 'R199',
+    priceMonthly: 99,
+    priceLabel: 'R99',
     currency: 'ZAR',
     billing: 'monthly, in advance',
     required: true,
@@ -52,7 +49,6 @@ export const carePlans: CarePlan[] = [
     popular: false,
     description:
       'Entry-level care for simple business websites, portfolios and smaller sites. We keep the technical side running so you can focus on the business.',
-    idealFor: 'Simple business websites, portfolios, landing pages and smaller sites.',
     features: [
       'Managed hosting arrangement for supported standard websites',
       '5 GB SSD storage',
@@ -67,11 +63,6 @@ export const carePlans: CarePlan[] = [
       'Basic contact form and website functionality checks',
       'Email support',
     ],
-    limitations: [
-      'Intended for straightforward websites, not complex online stores or custom applications',
-      'No unlimited content changes, development or technical work',
-    ],
-    supportResponseTarget: 'Up to 2 business days',
     emailIncluded: true,
     emailMailboxes: 5,
     storageGb: 5,
@@ -85,8 +76,8 @@ export const carePlans: CarePlan[] = [
   {
     id: 'business-website-care',
     name: 'Business Website Care',
-    priceMonthly: 349,
-    priceLabel: 'R349',
+    priceMonthly: 229,
+    priceLabel: 'R229',
     currency: 'ZAR',
     billing: 'monthly, in advance',
     required: true,
@@ -95,8 +86,6 @@ export const carePlans: CarePlan[] = [
     popular: true,
     description:
       'The recommended plan for small and growing businesses that depend on their website for enquiries and customer communication.',
-    idealFor:
-      'Businesses that depend on their website to generate enquiries, communicate with customers and maintain their online presence.',
     inheritsFrom: 'Essential Website Care',
     features: [
       'Everything in Essential Website Care, plus:',
@@ -112,10 +101,6 @@ export const carePlans: CarePlan[] = [
       'Technical assistance and troubleshooting',
       'Priority support',
     ],
-    limitations: [
-      'No unlimited redesigns, new pages or major feature development',
-    ],
-    supportResponseTarget: 'Within 1 business day',
     emailIncluded: true,
     emailMailboxes: 10,
     storageGb: 15,
@@ -129,8 +114,8 @@ export const carePlans: CarePlan[] = [
   {
     id: 'advanced-application-management',
     name: 'Advanced Application Management',
-    priceMonthly: 649,
-    priceLabel: 'R649',
+    priceMonthly: 499,
+    priceLabel: 'R499',
     currency: 'ZAR',
     billing: 'monthly, in advance',
     required: true,
@@ -139,8 +124,6 @@ export const carePlans: CarePlan[] = [
     popular: false,
     description:
       'Technical management for online stores, booking platforms, dashboards and custom applications. Each application is assessed before we accept it.',
-    idealFor:
-      'Online stores, booking platforms, custom web applications, sites with user accounts, database-driven systems, dashboards, client portals and API integrations.',
     inheritsFrom: 'Business Website Care',
     features: [
       'Everything in Business Website Care where applicable, plus:',
@@ -160,13 +143,6 @@ export const carePlans: CarePlan[] = [
       'Priority technical support',
       "A defined monthly review of the application's technical health",
     ],
-    limitations: [
-      'Each application is assessed individually before it is accepted onto this plan',
-      'The monthly fee is a management fee, not unlimited infrastructure or development',
-      'Database hosting, cloud compute, storage beyond the plan allowance, payment gateway fees, external APIs, premium software and other variable third-party costs are quoted or billed separately where necessary',
-      'New features and major changes are quoted separately',
-    ],
-    supportResponseTarget: 'Priority, within 1 business day',
     emailIncluded: true,
     emailMailboxes: 20,
     storageGb: 30,
@@ -262,10 +238,6 @@ export const careComparisonRows: CareComparisonRow[] = [
     emphasise: true,
   },
   {
-    label: 'Best for',
-    values: carePlans.map((plan) => plan.idealFor),
-  },
-  {
     label: 'Business email',
     values: carePlans.map((plan) => emailShort(plan)),
     emphasise: true,
@@ -273,10 +245,6 @@ export const careComparisonRows: CareComparisonRow[] = [
   {
     label: 'SSD storage',
     values: carePlans.map((plan) => `${plan.storageGb} GB`),
-  },
-  {
-    label: 'Support response',
-    values: carePlans.map((plan) => plan.supportResponseTarget),
   },
   {
     label: 'Hosting and domain/DNS assistance',

@@ -12,7 +12,7 @@ Prices in this campaign:
 | Online Store | From R7,000 | R6,399 |
 | Custom Web Application | From R10,000 | From R9,299 |
 
-Website Redesign is excluded. Monthly website plans are not discounted. All development prices are once-off build fees; every website runs on a required monthly website plan from R199/month.
+Website Redesign is excluded. Monthly website plans are not discounted. All development prices are once-off build fees; every website runs on a required monthly website plan from R99/month.
 
 Do not change these numbers in posts. If a price changes, update `lib/promo.ts` first, then this file.
 
@@ -25,7 +25,7 @@ Hi [Name]. We're running a Black Friday offer on four once-off website packages 
 - Online Store: R6,399 (normally from R7,000)
 - Custom Web Application: from R9,299 (normally from R10,000)
 
-Limited to 5 projects, first come, first served. Website Redesign and monthly website plans are not part of the offer; every build runs on a required monthly website plan from R199/month. Details: https://www.web-in.co.za/pricing#black-friday
+Limited to 5 projects, first come, first served. Website Redesign and monthly website plans are not part of the offer; every build runs on a required monthly website plan from R99/month. Details: https://www.web-in.co.za/pricing#black-friday
 
 If you want one of the five, reply here and we'll confirm availability before you send the form.
 
@@ -40,7 +40,7 @@ Business Website R3,499 (normally from R4,000)
 Online Store R6,399 (normally from R7,000)
 Custom Web Application from R9,299 (normally from R10,000)
 
-Limited to 5 projects, first come, first served. Website Redesign and monthly website plans are not included. Prices are once-off build fees in ZAR; the monthly website plan from R199/month is required.
+Limited to 5 projects, first come, first served. Website Redesign and monthly website plans are not included. Prices are once-off build fees in ZAR; the monthly website plan from R99/month is required.
 
 Claim a slot: https://www.web-in.co.za/pricing#black-friday
 
@@ -57,7 +57,7 @@ Four once-off website packages, reduced until 5 December:
 
 Limited to 5 projects, first come, first served.
 
-The discount applies to the once-off build fee. Every website runs on a required monthly website plan from R199/month, which is not discounted. Website Redesign is not part of the offer.
+The discount applies to the once-off build fee. Every website runs on a required monthly website plan from R99/month, which is not discounted. Website Redesign is not part of the offer.
 
 Details and claim form: https://www.web-in.co.za/pricing#black-friday
 
@@ -72,7 +72,7 @@ Business Website: R3,499 (normally from R4,000)
 Online Store: R6,399 (normally from R7,000)
 Custom Web Application: from R9,299 (normally from R10,000)
 
-The offer covers design and development only. It is limited to 5 projects on a first-come, first-served basis. Website Redesign, add-ons, domains and monthly website plans are not discounted, and normal prices apply again after 5 December. Every website runs on a required monthly website plan from R199/month.
+The offer covers design and development only. It is limited to 5 projects on a first-come, first-served basis. Website Redesign, add-ons, domains and monthly website plans are not discounted, and normal prices apply again after 5 December. Every website runs on a required monthly website plan from R99/month.
 
 Package scope, timelines, revision rounds and support periods are unchanged. If you have been considering a rebuild or a first proper website, this is the window: https://www.web-in.co.za/pricing#black-friday
 
@@ -89,7 +89,7 @@ You enquired with us earlier this year about a website. We're running a Black Fr
 - Online Store: R6,399 (normally from R7,000)
 - Custom Web Application: from R9,299 (normally from R10,000)
 
-It is limited to 5 projects, first come, first served. The offer covers design and development only. Website Redesign, add-ons, domains and monthly website plans are not included, and normal prices apply again after 5 December. Every build runs on a required monthly website plan from R199/month.
+It is limited to 5 projects, first come, first served. The offer covers design and development only. Website Redesign, add-ons, domains and monthly website plans are not included, and normal prices apply again after 5 December. Every build runs on a required monthly website plan from R99/month.
 
 If you'd like one of the slots, reply to this email or send the form at https://www.web-in.co.za/pricing#black-friday. We'll confirm availability before any payment is discussed.
 

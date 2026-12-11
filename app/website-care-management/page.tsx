@@ -57,7 +57,7 @@ const onboarding = [
   },
   {
     title: 'Agree the plan',
-    text: 'We confirm the plan, the mailbox allowance, the content allowance and the support response target in writing.',
+    text: 'We confirm the plan, the mailbox allowance and the content allowance in writing.',
   },
   {
     title: 'Move or manage the setup',

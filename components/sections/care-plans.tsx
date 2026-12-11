@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Check, Clock, Mail, Minus } from 'lucide-react'
+import { ArrowUpRight, Check, Mail } from 'lucide-react'
 import {
   careComparisonRows,
   carePlans,
@@ -36,9 +36,6 @@ export function CarePlanCards({ className = '' }: { className?: string }) {
             <h3 className={`text-lg font-bold ${featured ? 'text-white' : 'text-navy'}`}>
               {plan.name}
             </h3>
-            <p className={`mt-2 text-sm leading-relaxed ${featured ? 'text-white/60' : 'text-body'}`}>
-              {plan.idealFor}
-            </p>
 
             <div className="mt-5 flex items-baseline gap-1.5">
               <span className={`text-display-sm font-bold ${featured ? 'text-white' : 'text-navy'}`}>
@@ -95,39 +92,6 @@ export function CarePlanCards({ className = '' }: { className?: string }) {
                 )
               })}
             </ul>
-
-            <div
-              className={`mt-6 border-t pt-5 ${featured ? 'border-white/10' : 'border-line'}`}
-            >
-              <p
-                className={`text-[11px] font-semibold uppercase ${featured ? 'text-white/60' : 'text-muted'}`}
-                style={{ letterSpacing: '0.12em' }}
-              >
-                Important limits
-              </p>
-              <ul className="mt-2.5 space-y-2">
-                {plan.limitations.map((limitation) => (
-                  <li key={limitation} className="flex items-start gap-2.5 text-xs leading-relaxed">
-                    <Minus
-                      aria-hidden="true"
-                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? 'text-white/60' : 'text-muted'}`}
-                    />
-                    <span className={featured ? 'text-white/50' : 'text-muted'}>{limitation}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div
-              className={`mt-5 flex items-center gap-2.5 text-sm ${
-                featured ? 'text-white/70' : 'text-body'
-              }`}
-            >
-              <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
-              <span>
-                <span className="font-medium">Response target:</span> {plan.supportResponseTarget}
-              </span>
-            </div>
 
             <div className="mt-6 pt-1">
               <Link

@@ -64,7 +64,7 @@ export function GET() {
     '',
     ...carePlans.map(
       (plan) =>
-        `- ${plan.name}: ${plan.priceLabel} per month, flat — ${plan.idealFor} Business email: ${emailShort(plan)}. SSD storage: ${plan.storageGb} GB. Support response: ${plan.supportResponseTarget}. ${SITE_URL}/website-care-management#${plan.id}`,
+        `- ${plan.name}: ${plan.priceLabel} per month, flat. Business email: ${emailShort(plan)}. SSD storage: ${plan.storageGb} GB. ${SITE_URL}/website-care-management#${plan.id}`,
     ),
     `- ${carePlanBillingNote}`,
     '- Plans can be changed as the website grows. Cancellation and handover follow the terms; hosting, email and access are handed over in line with the terms.',

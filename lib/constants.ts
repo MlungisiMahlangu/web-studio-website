@@ -373,7 +373,7 @@ export const processPhases: ProcessPhase[] = [
     items: [
       { title: 'Hosting and domain', description: 'Hosting, DNS and the renewal process are managed for you under the plan.' },
       { title: 'Checks and updates', description: 'Monitoring, security updates and backup checks run on the plan schedule.' },
-      { title: 'Support', description: 'Report a problem and we respond within the plan response target.' },
+      { title: 'Support', description: 'Report a problem and we reply during support hours.' },
     ],
   },
   {

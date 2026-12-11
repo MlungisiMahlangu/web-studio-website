@@ -145,7 +145,7 @@ export default function TermsPage() {
                 deployment, domain and DNS configuration, SSL/HTTPS, uptime and security
                 checks, backups where the hosting environment supports them, updates, the
                 content allowance, business email within the plan&apos;s mailbox allowance
-                and support within the stated response target. The once-off build fee covers
+                and support. The once-off build fee covers
                 design and development and does not include these ongoing services.
               </p>
               <p>Prices are flat monthly fees:</p>

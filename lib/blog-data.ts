@@ -737,7 +737,7 @@ Most businesses need occasional small changes: a new phone number, a price updat
 
 These are small individually. Together they are the reason a website stays accurate. A site that is never updated slowly becomes misleading.
 
-Every website we build runs on one of these plans, and each includes a set amount of update work each month. At WEB-IN, ${carePlans[0].name} is ${carePlans[0].priceLabel} per month and covers uptime and security checks, small content updates, minor bug fixes, business email within the plan's mailbox allowance and replies within two business days. ${carePlans[1].name} is ${carePlans[1].priceLabel} per month and adds more update time, monthly performance and backup checks and replies within one business day. ${carePlans[2].name} is ${carePlans[2].priceLabel} per month for stores and custom applications, with a larger mailbox allowance.
+Every website we build runs on one of these plans, and each includes a set amount of update work each month. At WEB-IN, ${carePlans[0].name} is ${carePlans[0].priceLabel} per month and covers uptime and security checks, small content updates, minor bug fixes and business email within the plan's mailbox allowance. ${carePlans[1].name} is ${carePlans[1].priceLabel} per month and adds more update time plus monthly performance and backup checks. ${carePlans[2].name} is ${carePlans[2].priceLabel} per month for stores and custom applications, with a larger mailbox allowance.
 
 ## Business email is part of the plan
 
