@@ -10,7 +10,7 @@ import { STUDIO_WHATSAPP } from '@/lib/constants'
 
 const serviceLinks = [
   { label: 'Website Design & Development', href: '/pricing' },
-  { label: 'Care & Management', href: '/website-care-management' },
+  { label: 'Monthly Website Plans', href: '/website-care-management' },
 ]
 
 const navLinks = [
@@ -49,8 +49,13 @@ export default function Navbar({ promoActive = false }: { promoActive?: boolean 
         menuButtonRef.current?.focus()
       }
     }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+    }
   }, [menuOpen])
 
   const isHidden = scrollDirection === 'down' && scrollY > 400 && !menuOpen     
@@ -103,6 +108,8 @@ export default function Navbar({ promoActive = false }: { promoActive?: boolean 
                 </button>
                 <div
                   id="services-menu"
+                  inert={!servicesOpen}
+                  aria-hidden={!servicesOpen}
                   className={clsx(
                     'absolute left-0 top-full pt-4 w-72 transition-all duration-200',
                     servicesOpen
@@ -192,12 +199,12 @@ export default function Navbar({ promoActive = false }: { promoActive?: boolean 
         {/* Panel */}
         <div
           className={clsx(
-            'absolute top-0 right-0 w-[85%] max-w-[360px] h-full bg-white shadow-xl transition-transform duration-300 ease-out-expo',
+            'absolute top-0 right-0 flex h-full w-[85%] max-w-[360px] flex-col bg-white shadow-xl transition-transform duration-300 ease-out-expo',
             menuOpen ? 'translate-x-0' : 'translate-x-full',
           )}
           style={{ paddingTop: 'var(--promo-bar-h)' }}
         >
-          <div className="flex items-center justify-between px-6 py-5 border-b border-line">
+          <div className="flex shrink-0 items-center justify-between px-6 py-5 border-b border-line">
             <div className="flex flex-col">
               <span className="text-lg font-extrabold tracking-tight text-navy leading-none">WEB-IN</span>
               <span className="text-[9px] font-semibold uppercase text-muted leading-none mt-0.5" style={{ letterSpacing: '0.18em' }}>Digital Studio</span>     
@@ -210,7 +217,7 @@ export default function Navbar({ promoActive = false }: { promoActive?: boolean 
               <X size={18} />
             </button>
           </div>
-          <nav className="flex flex-col p-6 gap-1">
+          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-6">
             <button
               type="button"
               onClick={() => setMobileServicesOpen((open) => !open)}
@@ -262,7 +269,7 @@ export default function Navbar({ promoActive = false }: { promoActive?: boolean 
               </Link>
             ))}
           </nav>
-          <div className="absolute bottom-0 left-0 right-0 border-t border-line p-6 flex flex-col gap-3">
+          <div className="mt-auto flex shrink-0 flex-col gap-3 border-t border-line p-6">
             <a
               href={`https://wa.me/${STUDIO_WHATSAPP}`}
               onClick={() => setMenuOpen(false)}

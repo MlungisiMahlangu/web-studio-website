@@ -3,7 +3,6 @@ import { ArrowUpRight, Check, Clock, Mail, Minus } from 'lucide-react'
 import {
   careComparisonRows,
   carePlans,
-  carePlanBillingNote,
   carePlanNote,
 } from '@/lib/care-plans'
 
@@ -50,7 +49,10 @@ export function CarePlanCards({ className = '' }: { className?: string }) {
               </span>
             </div>
             <p className={`mt-1 text-xs ${featured ? 'text-white/60' : 'text-muted'}`}>
-              Billed monthly in advance. Cancel per the terms.
+              Monthly fee. Covers running your website.
+            </p>
+            <p className={`mt-2 text-xs leading-relaxed ${featured ? 'text-white/50' : 'text-muted'}`}>
+              {plan.whyItsRequired}
             </p>
 
             <div
@@ -60,7 +62,7 @@ export function CarePlanCards({ className = '' }: { className?: string }) {
             >
               <Mail
                 aria-hidden="true"
-                className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-brand' : 'text-brand'}`}
+                className="mt-0.5 h-4 w-4 shrink-0 text-brand"
               />
               <div>
                 <p className={`text-sm font-semibold ${featured ? 'text-white' : 'text-navy'}`}>
@@ -76,7 +78,7 @@ export function CarePlanCards({ className = '' }: { className?: string }) {
                   <li key={feature} className="flex items-start gap-3 text-sm">
                     <Check
                       aria-hidden="true"
-                      className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-brand' : 'text-brand'}`}
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand"
                     />
                     <span
                       className={
@@ -151,7 +153,6 @@ export function CarePlanNotes() {
   return (
     <div className="mt-8 space-y-2 text-center text-sm text-muted">
       <p>{carePlanNote}</p>
-      <p>{carePlanBillingNote}</p>
     </div>
   )
 }
@@ -161,7 +162,7 @@ export function CareComparisonTable() {
     <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-card">
       <table className="w-full min-w-[880px] text-left text-sm">
         <caption className="sr-only">
-          Comparison of WEB-IN monthly website care plans, including business email mailbox allowances
+          Comparison of WEB-IN monthly website plans, including business email mailbox allowances
         </caption>
         <thead>
           <tr className="border-b border-line bg-surface">

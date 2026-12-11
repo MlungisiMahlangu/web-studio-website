@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import { BLACK_FRIDAY, promoDeals } from '@/lib/promo'
+import { carePlans } from '@/lib/care-plans'
 import { PromoCountdown } from './countdown'
 
 const steps = [
@@ -22,7 +23,8 @@ const terms = [
   'Once-off development prices in South African rand (ZAR).',
   'Limited to 5 projects, first come, first served.',
   `Ends ${BLACK_FRIDAY.endDateLabel} at 23:59 SAST.`,
-  'Website Redesign and monthly care plans are not part of this offer.',
+  'Website Redesign and monthly website plans are not part of this offer.',
+  'A monthly website plan runs your website and is not part of the discount.',
   'Scope, timeline, revisions and support stay as listed for each package.',
   'One offer per project. It cannot be combined with other discounts.',
 ]
@@ -48,8 +50,9 @@ export function PricingDealSection() {
             Once-off prices on four packages.
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-body">
-            Reduced until {BLACK_FRIDAY.endDateLabel}. Pay once. No monthly fee is required
-            to own your website.
+            Reduced until {BLACK_FRIDAY.endDateLabel}. The discount applies to the
+            once-off build fee; the monthly website plan from{' '}
+            {carePlans[0].priceLabel}/month runs your site after launch.
           </p>
         </div>
         <div className="shrink-0">
@@ -95,6 +98,9 @@ export function PricingDealSection() {
               <span className="mt-3 inline-block rounded-full border border-promo-line bg-promo-tint px-2.5 py-1 text-[10px] font-semibold uppercase text-promo-strong">
                 Once-off
               </span>
+              <p className="mt-2 text-[11px] leading-snug text-muted">
+                + monthly website plan from {carePlans[0].priceLabel}/month
+              </p>
             </div>
 
             <ul className="mt-4 flex-1 space-y-2">
@@ -151,8 +157,9 @@ export function PricingDealSection() {
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        Care plans stay at their normal monthly prices. They are optional: you can own
-        and keep your website without one. Website Redesign is not included in this offer.
+        Every website we build runs on a monthly website plan at its normal monthly
+        price. The discount applies to the once-off build fee only. Website Redesign is
+        not included in this offer.
       </p>
     </div>
   )

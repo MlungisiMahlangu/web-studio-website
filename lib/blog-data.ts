@@ -194,7 +194,7 @@ Each phase of the project exists for a reason. Skipping steps or rushing through
 
 ## What happens after launch?
 
-Once your website is live, most developers provide a support period (typically 14-30 days) where they fix any bugs or issues that arise. After that, you may want to consider a care plan for ongoing updates, security patches, backups, business email and technical support.
+Once your website is live, the build includes a defined support period for bugs and minor adjustments. After that, the site runs on a monthly website plan that covers hosting, security updates, backups, business email and technical support.
 
 ## Next steps
 
@@ -354,7 +354,7 @@ Websites are not static. Software needs updates, forms need testing, content cha
 
 There are two reasonable answers. Either the site is built so you can update it yourself, or there is a maintenance arrangement with a clear monthly cost. What you want to avoid is a site that can only be changed by one person who is difficult to reach.
 
-Our optional care plans are ${carePriceChoices} per month depending on the site. Each includes business email on your own domain within the plan's mailbox allowance. They exist for businesses that would rather not manage updates themselves, but the website does not depend on them.
+Our monthly website plans are ${carePriceChoices} per month depending on the site. Each includes business email on your own domain within the plan's mailbox allowance, plus hosting, updates, checks and support. Every website we build runs on one of these plans, so the cost is part of the project from the start.
 
 ## Ask about ownership and access
 
@@ -612,7 +612,7 @@ This list becomes the map for the whole project.
 
 If analytics are available, use them. Which pages get traffic? Which pages are entry points from search? Which pages have high exit rates?
 
-A page that gets no traffic and says nothing useful can usually go. A page that gets steady search traffic but looks outdated should be rewritten, not deleted. Removing it without a plan can erase years of accumulated visibility.
+A page that gets no traffic and says nothing useful can usually go. A page that gets steady search traffic but looks outdated should be rewritten, not deleted. Removing it carelessly can erase years of accumulated visibility.
 
 If there is no analytics, add it before the redesign starts so you have a baseline to compare against later.
 
@@ -696,11 +696,11 @@ The point of the process above is not to make the project longer. It is to make 
   {
     slug: 'what-does-website-maintenance-include',
     title: 'What does website maintenance actually include?',
-    description: 'A plain explanation of website maintenance: what is checked, what is not included, how care plans work and how to decide whether you need one.',
+    description: 'A plain explanation of website maintenance: what is checked, what is not included and why every site we build runs on a monthly website plan.',
     publishedAt: '2026-11-03',
     readingTime: '7 min read',
     content: `
-> Our current care plans are listed on the [pricing page](/pricing), along with every other service.
+> Our monthly website plans are listed on the [pricing page](/pricing), along with every other service.
 
 ## Maintenance is not one thing
 
@@ -713,7 +713,7 @@ It helps to separate maintenance into four jobs:
 - Making small content changes.
 - Improving the site over time.
 
-Most care plans cover the first three. The fourth is usually a project.
+A monthly website plan covers the first three. The fourth is usually a project.
 
 ## Keeping the site running and secure
 
@@ -727,7 +727,7 @@ This is unglamorous work. Its value shows up in the absence of incidents.
 
 Something will eventually break. An email provider changes a setting, a payment gateway updates its API, a hosting certificate expires or a plugin conflict takes down a page.
 
-A care plan should define how quickly these problems are addressed and what counts as a fix versus new work. A broken form on a page that already existed is a fix. A new booking feature is not.
+Your monthly website plan defines how quickly these problems are addressed and what counts as a fix versus new work. A broken form on a page that already existed is a fix. A new booking feature is not.
 
 Response times matter more than promises of "24/7 support". Ask what happens on a normal business day and what happens outside business hours. Be sceptical of unlimited support at a very low monthly price; someone has to pay for the time.
 
@@ -737,19 +737,19 @@ Most businesses need occasional small changes: a new phone number, a price updat
 
 These are small individually. Together they are the reason a website stays accurate. A site that is never updated slowly becomes misleading.
 
-Care plans usually include a set amount of update time each month. At WEB-IN, ${carePlans[0].name} is ${carePlans[0].priceLabel} per month and covers uptime and security checks, small content updates, minor bug fixes, business email within the plan's mailbox allowance and replies within two business days. ${carePlans[1].name} is ${carePlans[1].priceLabel} per month and adds more update time, monthly performance and backup checks and replies within one business day. ${carePlans[2].name} is ${carePlans[2].priceLabel} per month for stores and custom applications, with a larger mailbox allowance.
+Every website we build runs on one of these plans, and each includes a set amount of update work each month. At WEB-IN, ${carePlans[0].name} is ${carePlans[0].priceLabel} per month and covers uptime and security checks, small content updates, minor bug fixes, business email within the plan's mailbox allowance and replies within two business days. ${carePlans[1].name} is ${carePlans[1].priceLabel} per month and adds more update time, monthly performance and backup checks and replies within one business day. ${carePlans[2].name} is ${carePlans[2].priceLabel} per month for stores and custom applications, with a larger mailbox allowance.
 
 ## Business email is part of the plan
 
 A website and business email are separate technical systems, but they belong to the same identity. Customers see one domain: yourwebsite.co.za. If the website is managed but the email is left to chance, the domain ends up split between two providers and nobody owns the whole picture.
 
-That is why the care plans include business email on your own domain within a mailbox allowance. Setup covers creating the mailboxes, configuring MX, SPF, DKIM and DMARC records and basic troubleshooting. It does not promise inbox placement, because deliverability depends on the receiving mail systems.
+That is why the monthly website plans include business email on your own domain within a mailbox allowance. Setup covers creating the mailboxes, configuring MX, SPF, DKIM and DMARC records and basic troubleshooting. It does not promise inbox placement, because deliverability depends on the receiving mail systems.
 
 Two boundaries are worth stating clearly. Mailbox allowances are not unlimited; extra mailboxes or storage are quoted separately. And provider sending limits apply, which rules out bulk marketing blasts from the mailboxes we manage.
 
 ## What is usually not included
 
-A care plan is not a retainer for unlimited development. New pages, new features, redesigns, stores and custom applications are projects and should be quoted separately.
+A monthly website plan is not a retainer for unlimited development. New pages, new features, redesigns, stores and custom applications are projects and should be quoted separately.
 
 Other things that may sit outside a plan:
 
@@ -761,31 +761,19 @@ Other things that may sit outside a plan:
 
 The plan should say this clearly. Ambiguity is how a helpful monthly fee turns into a disagreement.
 
-## Do you actually need a care plan?
+## Why every website we build runs on a plan
 
-Not every business does. If your site is simple, rarely changes and you are comfortable applying updates yourself, you may not need one.
+A website is not a one-off purchase. The build is a project; running the site is ongoing work. Hosting has to be paid for, certificates and software need updating, forms need testing, backups need checking and email needs a provider. None of that stops after launch.
 
-A care plan makes sense when:
+That is why every website we build runs on one of our monthly website plans. It is part of the project from the start, not an afterthought. The plan keeps hosting, security, backups, business email and support in one place, with one point of contact when something goes wrong.
 
-- The site generates enquiries and downtime has a cost.
-- You sell online and need payments and orders checked.
-- Nobody in the business wants to touch the technical side.
-- You change content often enough that small updates pile up.
-- You want someone to call when something breaks.
+The plan is not a retainer for unlimited work. It covers the defined services and allowances for the plan you choose. New pages, features and redesigns are quoted separately.
 
-The decision is about risk and time, not about whether the website "needs" maintenance in an absolute sense.
+## What you still control
 
-## The do-it-yourself option
+The plan does not take ownership away from you. You own your domain, your content and your brand. The domain stays registered in your name, and we manage its configuration and renewal process on your behalf.
 
-If you choose to manage the site yourself, keep a few habits:
-
-- Back up before making changes.
-- Apply security updates promptly.
-- Test the contact form after any update.
-- Keep a record of accounts, passwords and integrations.
-- Check the site on a phone periodically, not only on a desktop.
-
-The most common self-managed failure is not a hack. It is a form that quietly stopped sending months ago and nobody noticed.
+You also keep access to what matters: your domain account, your email mailboxes and your website content. If the working relationship ends, we agree a handover of files, DNS and mailboxes so the site can continue elsewhere.
 
 ## Questions to ask before signing up
 

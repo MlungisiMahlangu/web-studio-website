@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { BLACK_FRIDAY, promoDeals } from '@/lib/promo'
+import { carePlans } from '@/lib/care-plans'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { PromoCountdown } from './countdown'
@@ -27,7 +28,8 @@ export function HomeDealStrip() {
                 Once-off prices on four packages.
               </h2>
               <p className="mt-1 text-sm text-body">
-                Pay once. No monthly fee is required to own your website.
+                The discount applies to the once-off build fee. The monthly website
+                plan from {carePlans[0].priceLabel}/month runs your site.
               </p>
             </div>
             <div className="shrink-0">
@@ -61,6 +63,9 @@ export function HomeDealStrip() {
                 </span>
                 <span className="mt-0.5 block text-[10px] font-semibold text-promo-strong">
                   {deal.savingLabel}
+                </span>
+                <span className="mt-1 block text-[10px] leading-snug text-muted">
+                  + monthly website plan from {carePlans[0].priceLabel}/month
                 </span>
               </Link>
             ))}

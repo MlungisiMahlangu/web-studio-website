@@ -1,4 +1,4 @@
-import { carePlans, emailShort } from './care-plans'
+import { carePlans, costModel, emailShort } from './care-plans'
 
 export const STUDIO_NAME = 'WEB-IN'
 // TODO: replace with the registered legal entity name if it differs from the trading name.
@@ -9,9 +9,9 @@ export const STUDIO_TAGLINE = 'Built for your business. Designed for the web.'
 export const STUDIO_BRAND_LINE =
   'WEB-IN | Website Design & Development, Johannesburg, South Africa'
 export const STUDIO_DESCRIPTION =
-  'WEB-IN is an independent web studio in Johannesburg, South Africa. We design and build fast, mobile-first business websites, online stores and web applications, then manage the technical side for clients who choose a care plan. Websites start at R2,500.'
+  'WEB-IN is an independent web studio in Johannesburg, South Africa. We design and build fast, mobile-first business websites, online stores and web applications, then run them on a monthly website plan that covers hosting, email, updates and support. Websites start at R2,500.'
 export const STUDIO_DESCRIPTION_LONG =
-  'WEB-IN is an independent web studio based in Johannesburg, South Africa, working remotely with businesses across the country. We design and build business websites, online stores and custom web applications, then manage the hosting, email, updates and technical care for clients who choose a monthly plan. Websites start at R2,500, business websites from R4,000 and online stores from R7,000.'
+  'WEB-IN is an independent web studio based in Johannesburg, South Africa, working remotely with businesses across the country. We design and build business websites, online stores and custom web applications, then host and run them on a monthly website plan that covers hosting, business email, updates and support. Websites start at R2,500, business websites from R4,000 and online stores from R7,000.'
 export const STUDIO_EMAIL = 'teamwebin3@gmail.com'
 export const STUDIO_PHONE = '+27 64 953 1145'
 export const STUDIO_WHATSAPP = '27649531145'
@@ -31,10 +31,9 @@ export const SERVICE_AREAS = [
   'Pretoria',
   'Soweto',
 ]
-// Prices changed on this date. Bump it whenever lib/constants.ts price values change.
-export const LAST_UPDATED = '2026-11-16'
-// Used for dateModified signals while prices remain unchanged.
-export const CONTENT_UPDATED = '2026-11-10'
+// Bump these dates whenever prices, plans or legal copy change.
+export const LAST_UPDATED = '2026-12-11'
+export const CONTENT_UPDATED = '2026-12-11'
 export const PRICE_VALID_UNTIL = '2026-12-31'
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwlvornn'
 export const INDEXNOW_KEY = '7f2c9a4e6b1d8c3f5a0e9b7d4c2a6f81'
@@ -289,11 +288,10 @@ export const addons: Addon[] = [
   { name: 'Logo design', price: 'R500', priceValue: 500, isFrom: false },
 ]
 
-// Development packages are once-off. Always show the billing basis next to a price
-// so it cannot be confused with the monthly care plans.
+// Development packages are once-off. Always show the billing basis next to a price,
+// alongside the required monthly website plan, so the two costs are never confused.
 export const ONCE_OFF_LABEL = 'Once-off'
-export const ONCE_OFF_NOTE =
-  'Pay once. No monthly fee required to own your website.'
+export const ONCE_OFF_NOTE = costModel.short
 export const MONTHLY_LABEL = 'Monthly'
 
 export interface ProcessPhase {
@@ -359,21 +357,21 @@ export const processPhases: ProcessPhase[] = [
     label: 'LAUNCH',
     heading: 'Ready for the real world.',
     description:
-      'We prepare the production environment, configure the domain and DNS, confirm HTTPS and run the final checks before taking the website live. If business email is part of your care plan, the mailboxes and mail records are set up at this stage.',
+      'We prepare the production environment, configure the domain and DNS, confirm HTTPS and run the final checks before taking the website live. If business email is part of your monthly website plan, the mailboxes and mail records are set up at this stage.',
     items: [
       { title: 'Production setup', description: 'The website is moved into its production environment.' },
       { title: 'Domain, DNS and HTTPS', description: 'The domain points to the live site and HTTPS is confirmed.' },
-      { title: 'Email setup', description: 'Mailboxes, MX, SPF, DKIM and DMARC are configured for care plan clients.' },
+      { title: 'Email setup', description: 'Mailboxes, MX, SPF, DKIM and DMARC are configured for clients on a monthly plan.' },
     ],
   },
   {
     number: '06',
     label: 'MANAGE',
-    heading: 'The technical side keeps running.',
+    heading: 'Your monthly plan keeps it running.',
     description:
-      'For clients on a care plan, WEB-IN continues after launch: hosting management, SSL and uptime checks, security updates, backups where supported, business email within the allowance, small content changes and support. You can also buy the website without a plan and manage it yourself.',
+      'After launch, WEB-IN keeps the site running on your monthly website plan: hosting management, SSL and uptime checks, security updates, backups where supported, business email within the allowance, small content changes and support. The plan is part of the project from the start.',
     items: [
-      { title: 'Hosting and domain', description: 'Hosting, DNS and the renewal process are managed for you.' },
+      { title: 'Hosting and domain', description: 'Hosting, DNS and the renewal process are managed for you under the plan.' },
       { title: 'Checks and updates', description: 'Monitoring, security updates and backup checks run on the plan schedule.' },
       { title: 'Support', description: 'Report a problem and we respond within the plan response target.' },
     ],
@@ -383,7 +381,7 @@ export const processPhases: ProcessPhase[] = [
     label: 'IMPROVE',
     heading: 'The website grows with the business.',
     description:
-      'New pages, new features, redesigns and application development sit outside the monthly care plans. When you need them, we scope and quote the work separately so the plan stays predictable.',
+      'New pages, new features, redesigns and application development sit outside the monthly website plans. When you need them, we scope and quote the work separately so the plan stays predictable.',
     items: [
       { title: 'New pages and features', description: 'Quoted based on the agreed scope before work starts.' },
       { title: 'Redesigns', description: 'A larger redesign is a project, not a maintenance task.' },
@@ -440,12 +438,12 @@ export const processClientNeeds = [
 
 export const processSupportLevels = [
   {
-    title: 'No monthly plan',
-    description: 'You buy the website once-off and manage hosting, email and updates yourself after the support period.',
+    title: 'Once-off build',
+    description: 'Design and development is a once-off project fee. When it is paid in full, you own the website, its content and your domain.',
   },
   {
-    title: 'Monthly care plan',
-    description: 'WEB-IN manages hosting, domain/DNS, business email within the allowance, updates, checks, backups where supported and support.',
+    title: 'Monthly website plan',
+    description: 'Every website we build runs on a monthly plan: hosting, domain/DNS, business email within the allowance, updates, checks, backups where supported and support.',
   },
   {
     title: 'Future improvements',
@@ -472,19 +470,19 @@ export const processFaqs: [string, string][] = [
   ],
   [
     'When do I pay?',
-    'The deposit is paid after the project scope and quotation are approved and before development begins. Care plans, where chosen, are billed monthly in advance.',
+    'The deposit is paid after the project scope and quotation are approved and before development begins. The monthly website plan starts when the site launches and is billed monthly in advance as set out in the terms.',
   ],
   [
     'Can I request changes after launch?',
-    'Minor content changes are covered within the allowance of a care plan. Larger changes, new pages and new functionality are quoted separately.',
+    'Minor content changes are covered within the allowance of your monthly website plan. Larger changes, new pages and new functionality are quoted separately.',
   ],
   [
-    'Do I have to choose a monthly care plan?',
-    'No. You can buy the website without a plan. The care plans exist for businesses that would rather not manage hosting, email, updates and checks themselves.',
+    'Do I need a monthly website plan?',
+    'Yes. Every website we build runs on one of the monthly plans. The once-off fee covers design and development; the plan covers hosting, security, backups, email and support after launch. We include it in your quote from the start.',
   ],
   [
     'Will you handle the domain and email?',
-    'On a care plan, yes. The domain stays registered in your name, and we manage its configuration and renewal process. Business email is included within the plan\'s mailbox allowance. The domain renewal cost itself is disclosed separately.',
+    'On your monthly website plan, yes. The domain stays registered in your name, and we manage its configuration and renewal process. Business email is included within the plan\'s mailbox allowance. The domain renewal cost itself is disclosed separately.',
   ],
 ]
 
@@ -515,11 +513,11 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         question: 'How much does a website cost?',
-        answer: `Website design and development is a once-off project fee. Launch prices start at R2,500 for a Starter Website and from R4,000 for a Business Website. Redesigns start from R2,500, online stores from R7,000 and custom web applications from R10,000. Monthly website care is optional and billed monthly: ${carePriceSummary}. Every quote lists exactly what is included, and extras are quoted before any extra work starts.`,
+        answer: `Website design and development is a once-off project fee. Launch prices start at R2,500 for a Starter Website and from R4,000 for a Business Website. Redesigns start from R2,500, online stores from R7,000 and custom web applications from R10,000. The monthly website plan is separate: ${carePriceSummary}. Every quote lists both parts, and extras are quoted before any extra work starts.`,
       },
       {
         question: 'Is the website price once-off or monthly?',
-        answer: 'The design and development price is once-off. You pay for the build, and once it is paid in full you own the website and its content. A monthly care plan is optional. It covers hosting management, email, updates, checks and support after launch. You do not need a care plan to own or keep your website.',
+        answer: 'The design and development fee is once-off. You pay for the build, and once it is paid in full you own the website and its content. The monthly website plan is separate and covers hosting, security updates, backups, business email within the allowance and support after launch. The quote states both the build fee and the plan fee from the start.',
       },
       {
         question: 'What if I need more than what is included?',
@@ -527,7 +525,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'How do I pay WEB-IN?',
-        answer: 'We take a 50% deposit to start and the balance before launch. Care plans, where chosen, are billed monthly in advance.',
+        answer: 'We take a 50% deposit to start and the balance before launch. The monthly website plan starts at launch and is billed monthly in advance as set out in the terms.',
       },
       {
         question: 'What is the difference between a Starter and Business website?',
@@ -557,7 +555,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         question: 'Do I own my website?',
-        answer: 'Yes. Once the project is paid in full, you own the website and its content. Third-party software and subscriptions stay subject to their own terms. If you end a care plan, we agree a migration or handover so you keep your content and files.',
+        answer: 'Yes. Once the project is paid in full, you own the website and its content. Third-party software and subscriptions stay subject to their own terms. If the monthly plan ends, we agree a migration or handover so you keep your content and files.',
       },
       {
         question: 'Who owns my domain?',
@@ -582,19 +580,19 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What happens after my website is launched?',
-        answer: 'Your site goes live and you get a defined support period for fixes. After that you can choose a care plan, manage the site yourself, or ask us for help when needed. Nothing forces you onto a monthly plan.',
+        answer: 'Your site goes live on its monthly website plan. The plan covers hosting, security updates, backups where supported, business email within the allowance, checks and support. New pages and features are quoted separately.',
       },
       {
         question: 'Does WEB-IN offer website hosting?',
-        answer: 'Yes, as part of a care plan. We manage the hosting arrangement that suits the project: shared hosting with cPanel for simple sites, or platforms such as Vercel, Netlify or dedicated application infrastructure for stores and custom apps.',
+        answer: 'Yes. WEB-IN manages hosting under your monthly website plan. You do not buy or manage hosting separately: we choose the arrangement that suits the project, from shared cPanel hosting for simple sites to Vercel, Netlify or dedicated application infrastructure for stores and custom apps.',
       },
       {
         question: 'Do I need to manage hosting myself?',
-        answer: 'No, not if you choose a care plan. We manage the hosting, server settings, DNS records and technical updates covered by your plan. You do not need to touch a hosting dashboard. If you prefer to keep control of the accounts yourself, you can.',
+        answer: 'No. WEB-IN manages hosting under your monthly plan, so you do not buy or manage hosting separately. We handle the server settings, hosting dashboards, DNS records and technical updates covered by your plan.',
       },
       {
         question: 'Is business email included?',
-        answer: `Yes. Every care plan includes business email on your own domain within the plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Web Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Additional mailboxes, extra storage and premium suites such as Google Workspace or Microsoft 365 are quoted or billed separately.`,
+        answer: `Yes. Every monthly website plan includes business email on your own domain within the plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Website Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Additional mailboxes, extra storage and premium suites such as Google Workspace or Microsoft 365 are quoted or billed separately.`,
       },
       {
         question: 'Does the plan include unlimited email accounts?',
@@ -602,11 +600,11 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What is the difference between hosting and website management?',
-        answer: 'Hosting is the server or platform where the website files run. Website management is the ongoing work around it: updates, security, backups, monitoring, domain and DNS, email mailboxes, content changes and support. A care plan includes both the hosting arrangement and the management.',
+        answer: 'Hosting is the server or platform where the website files run. Website management is the ongoing work around it: updates, security, backups, monitoring, domain and DNS, email mailboxes, content changes and support. Your monthly website plan includes both the hosting arrangement and the management.',
       },
       {
         question: 'What happens if my website goes offline?',
-        answer: 'On a care plan, report it and we investigate during support hours. Monitoring usually catches problems first. Most websites are restored quickly, but no provider can guarantee 100% uptime, and recovery depends on what caused the outage.',
+        answer: 'On your monthly plan, report it and we investigate during support hours. Monitoring usually catches problems first. Most websites are restored quickly, but no provider can guarantee 100% uptime, and recovery depends on what caused the outage.',
       },
       {
         question: 'Are backups included?',
@@ -617,16 +615,16 @@ export const faqCategories: FaqCategory[] = [
         answer: 'Often, yes. We review the code, hosting and access first, then confirm what we can support. If a site is built in a way that cannot be maintained safely, we will say so and quote a rebuild or migration instead.',
       },
       {
-        question: 'Can I cancel my monthly care plan?',
-        answer: 'Yes. Care plans run month to month with the notice period set out in the terms. Cancelling is straightforward, and we agree what happens to hosting, email and access before the plan ends.',
+        question: 'Can I cancel my monthly website plan?',
+        answer: 'Cancellation and notice are set out in the terms. Before a plan ends we agree what happens to hosting, email and access, and the domain and website content stay yours.',
       },
       {
         question: 'What happens to my website if I stop using WEB-IN?',
-        answer: 'You keep your website content and your domain. We agree a handover or migration of files, DNS and accounts so the site can continue elsewhere. The website does not become hostage to the care plan.',
+        answer: 'You keep your website content and your domain. We agree a handover or migration of files, DNS and accounts so the site can continue elsewhere. The website does not become hostage to the monthly plan.',
       },
       {
         question: 'Are new features or redesigns included in the monthly plan?',
-        answer: 'No. Care plans cover maintenance and the agreed allowances, not unlimited development. New pages, new features, redesigns and application work are quoted separately.',
+        answer: 'No. Monthly website plans cover maintenance and the agreed allowances, not unlimited development. New pages, new features, redesigns and application work are quoted separately.',
       },
       {
         question: 'Does Advanced Application Management include database hosting?',
@@ -637,8 +635,8 @@ export const faqCategories: FaqCategory[] = [
         answer: 'No. Domain registration, extra mailboxes or storage, premium email suites, payment gateway fees, external APIs and other third-party subscriptions are separate from both the build price and the management fee unless a quote says otherwise.',
       },
       {
-        question: 'Can I buy a website without a monthly plan?',
-        answer: 'Yes. You can buy the website as a once-off project and stop there. The care plans exist for businesses that would rather not manage hosting, email, updates and checks themselves.',
+        question: 'Do I have to use a monthly website plan?',
+        answer: 'Yes. Hosting, security updates, backups, email and support are ongoing costs, so every website we build runs on one of the monthly website plans. The build fee and the plan fee are quoted together up front.',
       },
     ],
   },
@@ -664,7 +662,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         question: 'What is WEB-IN?',
-        answer: 'WEB-IN is an independent web studio in Johannesburg, South Africa, working remotely with businesses across the country. It designs and builds business websites, online stores and custom web applications, and manages hosting, email and technical care for clients who choose a monthly plan. Websites start at R2,500 and the full price list is published on the pricing page.',
+        answer: 'WEB-IN is an independent web studio in Johannesburg, South Africa, working remotely with businesses across the country. It designs and builds business websites, online stores and custom web applications, then runs every site on a monthly website plan that covers hosting, email and technical care. Websites start at R2,500 and the full price list is published on the pricing page.',
       },
       {
         question: 'Is WEB-IN legitimate?',
@@ -802,10 +800,12 @@ export const comparisonFeatures = [
 ]
 
 // ─── Enquiry form options ───
-// Build and care are separate optional choices, so a visitor can ask for both.
+// The build choice is optional when the visitor already has a website.
+// The monthly website plan choice is required: every website we build runs on one.
 
 export interface EnquiryServiceOption {
   value: string
+  label?: string
   description: string
   planId?: string
   popular?: boolean
@@ -832,6 +832,11 @@ export const buildServiceOptions: EnquiryServiceOption[] = [
     value: 'Custom Web Application',
     description: 'Dashboards, bookings, logins or custom workflows.',
   },
+  {
+    value: 'No new website',
+    label: 'No new website: I already have one',
+    description: 'I already have a website that needs a monthly plan.',
+  },
 ]
 
 export interface CareServiceOption {
@@ -841,15 +846,21 @@ export interface CareServiceOption {
 }
 
 // Plan names and prices come from lib/care-plans.ts so the form can never drift.
-export const careServiceOptions: CareServiceOption[] = carePlans.map((plan) => ({
-  value: plan.name,
-  label: `${plan.name} – ${plan.priceLabel}/month${plan.popular ? ' (Most popular)' : ''}`,
-  planId: plan.id,
-}))
+export const careServiceOptions: CareServiceOption[] = [
+  ...carePlans.map((plan) => ({
+    value: plan.name,
+    label: `${plan.name} – ${plan.priceLabel}/month${plan.popular ? ' (Most popular)' : ''}`,
+    planId: plan.id,
+  })),
+  {
+    value: 'Not sure',
+    label: 'Not sure: recommend the right plan for me',
+  },
+]
 
 export const contactMethodOptions = ['WhatsApp', 'Phone call', 'Email'] as const
 
-export const hasWebsiteOptions = ['Yes', 'No'] as const
+export const hasWebsiteOptions = ['No', 'Yes'] as const
 
 export const domainStatusOptions = [
   'I need a new domain',
@@ -891,7 +902,7 @@ export const enquiryTimelineOptions = [
 export const homepageFaqs = [
   {
     question: 'How much does a website cost?',
-    answer: 'Website design and development is a once-off fee. Launch prices start at R2,500 for a Starter Website and from R4,000 for a Business Website. Redesigns start from R2,500, online stores from R7,000 and custom web applications from R10,000. Every quote lists exactly what is included, and extras are quoted before any extra work starts.',
+    answer: `Website design and development is a once-off fee. Launch prices start at R2,500 for a Starter Website and from R4,000 for a Business Website. Redesigns start from R2,500, online stores from R7,000 and custom web applications from R10,000. The monthly website plan starts at ${carePlans[0].priceLabel}/month. Every quote lists both parts, and extras are quoted before any extra work starts.`,
   },
   {
     question: 'How long does a website take?',
@@ -899,15 +910,15 @@ export const homepageFaqs = [
   },
   {
     question: 'What happens after my website is launched?',
-    answer: `You can buy the website without a monthly plan, or choose ongoing care. The care plans cover hosting management, business email within a mailbox allowance, SSL and uptime checks, security updates, backups where supported, small content changes and support: ${carePriceSummary}.`,
+    answer: `Your site goes live on its monthly website plan. The plan covers hosting management, business email within a mailbox allowance, SSL and uptime checks, security updates, backups where supported, small content changes and support: ${carePriceSummary}. The plan is included in your quote from the start.`,
   },
   {
     question: 'Do I own my website and domain?',
-    answer: 'Yes. Once the project is paid in full, you own the website and its content, and the domain is registered in your name. If you end a care plan, we agree a handover so you keep your content, domain and access.',
+    answer: 'Yes. Once the project is paid in full, you own the website and its content, and the domain is registered in your name. If the monthly plan ends, we agree a handover so you keep your content, domain and access.',
   },
   {
     question: 'Is business email included?',
-    answer: `Yes, within each plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Web Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Extra mailboxes, extra storage and premium suites are quoted separately.`,
+    answer: `Yes, within each plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Website Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Extra mailboxes, extra storage and premium suites are quoted separately.`,
   },
 ]
 
@@ -917,7 +928,7 @@ export const keyFaqs: FaqItem[] = [
   {
     question: 'How much does a website cost in South Africa?',
     answer:
-      'A small business website in South Africa usually costs between R2,500 and R15,000 depending on size and features. WEB-IN publishes fixed starting prices: Starter Website R2,500, Business Website from R4,000, Website Redesign from R2,500, Online Store from R7,000 and Custom Web Application from R10,000.',
+      `A small business website in South Africa usually costs between R2,500 and R15,000 depending on size and features. WEB-IN publishes fixed starting prices: Starter Website R2,500, Business Website from R4,000, Website Redesign from R2,500, Online Store from R7,000 and Custom Web Application from R10,000. Every quote includes both the build fee and the monthly website plan from ${carePlans[0].priceLabel}/month.`,
   },
   {
     question: 'How long does it take to build a website?',
@@ -947,22 +958,23 @@ export const keyFaqs: FaqItem[] = [
   {
     question: 'Is the website price once-off?',
     answer:
-      'Yes. Design and development is a once-off project fee: Starter Website R2,500, Business Website from R4,000, Website Redesign from R2,500, Online Store from R7,000 and Custom Web Application from R10,000. Once it is paid in full you own the website and its content. A monthly care plan is optional.',
+      `The build is. Design and development is a once-off project fee: Starter Website R2,500, Business Website from R4,000, Website Redesign from R2,500, Online Store from R7,000 and Custom Web Application from R10,000. Once it is paid in full you own the website and its content. The monthly website plan is separate and runs your site, from ${carePlans[0].priceLabel}/month.`,
   },
+  costModel.faq,
   {
     question: 'What is included in website care?',
     answer:
-      `WEB-IN offers three monthly plans: Essential Web Care ${carePlans[0].priceLabel}/month for simple sites, Business Website Care ${carePlans[1].priceLabel}/month for growing businesses, and Advanced Application Management ${carePlans[2].priceLabel}/month for stores, dashboards and custom apps. Each plan includes hosting management, business email within a mailbox allowance, SSL and uptime checks, security updates, backups where supported, content allowances and support.`,
+      `Every website we build runs on one of three monthly plans: Essential Website Care ${carePlans[0].priceLabel}/month for simple sites, Business Website Care ${carePlans[1].priceLabel}/month for growing businesses, and Advanced Application Management ${carePlans[2].priceLabel}/month for stores, dashboards and custom apps. Each plan includes hosting management, business email within a mailbox allowance, SSL and uptime checks, security updates, backups where supported, content allowances and support.`,
   },
   {
     question: 'Is business email included in the monthly plan?',
     answer:
-      `Yes. Every care plan includes business email on your own domain within the plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Web Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Extra mailboxes, extra storage and premium suites such as Google Workspace or Microsoft 365 are quoted or billed separately. Mailboxes are not unlimited.`,
+      `Yes. Every monthly website plan includes business email on your own domain within the plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Website Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Extra mailboxes, extra storage and premium suites such as Google Workspace or Microsoft 365 are quoted or billed separately. Mailboxes are not unlimited.`,
   },
   {
     question: 'Do I own my website?',
     answer:
-      'Yes. Once the project is paid in full, you own the website and its content. The domain is registered in your name. Third-party software and subscriptions stay subject to their own terms, and if you end a care plan we agree a migration or handover so you keep your content, domain and access.',
+      'Yes. Once the project is paid in full, you own the website and its content. The domain is registered in your name. Third-party software and subscriptions stay subject to their own terms, and if the monthly plan ends we agree a migration or handover so you keep your content, domain and access.',
   },
   {
     question: 'What is the difference between a Starter and Business website?',

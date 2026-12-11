@@ -120,7 +120,7 @@ export default function EcommerceWebsiteSouthAfricaPage() {
           alt: false,
           paragraphs: [
             'A store is not finished at launch. Products change, prices move and stock runs out. The system is set up so you can manage the day-to-day parts yourself, and we include a handover session that covers products, orders and basic settings.',
-            `If you would rather not manage it, ${carePlans[2].name} is ${carePlans[2].priceLabel} per month and covers the store’s technical side, including business email within the plan’s mailbox allowance. A store rebuild or new feature is quoted separately.`,
+            `A monthly website plan runs every store we build. ${carePlans[2].name} is ${carePlans[2].priceLabel} per month and covers the store’s technical side, including hosting, updates, backups where supported and business email within the plan’s mailbox allowance. A store rebuild or new feature is quoted separately.`,
             'We also keep an eye on the technical side after launch. Payment integrations, shipping settings and software updates are the parts most likely to break quietly, so they are worth checking regularly.',
           ],
         },
@@ -136,7 +136,7 @@ export default function EcommerceWebsiteSouthAfricaPage() {
             'Mobile checkout tested on real devices',
             'Handover session for managing orders',
             'Defined post-launch support period',
-            'Optional monthly care plan',
+            `Monthly website plan from ${carePlans[0].priceLabel}/month`,
           ],
         },
       ]}

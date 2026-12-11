@@ -1,12 +1,7 @@
 import Link from 'next/link'
 import { Check, Minus, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
-import {
-  carePlans,
-  carePlanBillingNote,
-  carePriceChoices,
-  emailShort,
-} from '@/lib/care-plans'
+import { carePlans, emailShort } from '@/lib/care-plans'
 import { SITE_URL } from '@/lib/constants'
 import { alternatesFor, breadcrumbSchema, careOfferId, faqSchema, openGraphFor, ORG_ID, twitterFor, webPageSchema } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -23,18 +18,18 @@ export const revalidate = 3600
 const path = '/website-care-management'
 
 export const metadata: Metadata = {
-  title: 'Website Care & Management South Africa',
+  title: 'Monthly Website Plans South Africa',
   description:
-    `Website care from WEB-IN: hosting, domain and DNS, business email within an allowance, security updates, backups and support. ${carePriceChoices} per month.`,
+    `Monthly website plans from WEB-IN: hosting, domain and DNS, business email within an allowance, updates, backups and support. From ${carePlans[0].priceLabel}/month.`,
   alternates: alternatesFor(path),
   openGraph: openGraphFor(
     path,
-    'Website Care & Management South Africa',
-    'Monthly website care from WEB-IN: hosting, domain and DNS management, business email within an allowance, security updates, backups and support.',
+    'Monthly Website Plans South Africa',
+    'Monthly website plans from WEB-IN: hosting, domain and DNS, business email within an allowance, updates, backups and support. Every website we build runs on one.',
   ),
   twitter: twitterFor(
-    'Website Care & Management South Africa',
-    'Hosting, domain and DNS, business email, updates, checks and support on a monthly plan.',
+    'Monthly Website Plans South Africa',
+    'Hosting, domain and DNS, business email, updates, checks and support on the monthly plan that runs every website we build.',
   ),
 }
 
@@ -92,9 +87,14 @@ const carePageFaqs = [
       'Website care is the ongoing technical work that keeps a site healthy: hosting and domain management, SSL and uptime checks, security updates, backups where the platform supports them, small content changes and support when something breaks.',
   },
   {
-    question: 'Do I have to choose a care plan?',
+    question: 'Do I have to choose a monthly website plan?',
     answer:
-      'No. You can buy the website as a once-off project and manage it yourself. The monthly plans are for businesses that would rather not manage hosting, email, updates and checks themselves.',
+      'You choose which plan, not whether to have one. Every website we build runs on a monthly website plan because hosting, security updates, backups, email and support are ongoing costs. We recommend a plan based on the build, and it is included in your quote from the start.',
+  },
+  {
+    question: 'Why do I need a monthly plan?',
+    answer:
+      'A website is not a one-off purchase. After launch it still needs hosting, SSL, security updates, backups, a working domain and mailbox, and someone to fix problems. The monthly plan covers that work, so nothing is left to fall between the developer and the client.',
   },
   {
     question: 'What does the monthly fee cover?',
@@ -103,7 +103,7 @@ const carePageFaqs = [
   },
   {
     question: 'Is business email included?',
-    answer: `Yes, within each plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Web Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Extra mailboxes, extra storage and premium suites are quoted separately.`,
+    answer: `Yes, within each plan's mailbox allowance: ${emailShort(carePlans[0])} on Essential Website Care, ${emailShort(carePlans[1])} on Business Website Care and ${emailShort(carePlans[2])} on Advanced Application Management. Extra mailboxes, extra storage and premium suites are quoted separately.`,
   },
   {
     question: 'Which hosting platform will my website use?',
@@ -118,7 +118,7 @@ const carePageFaqs = [
   {
     question: 'What happens if I cancel?',
     answer:
-      'The plan ends with the notice period in the terms. We agree a handover of files, domain access, DNS and mailboxes so the site can continue elsewhere. Your content and domain do not become hostage to the plan.',
+      'The plan ends as set out in the terms. We agree a handover of files, domain access, DNS and mailboxes so the site can continue elsewhere. Your content and domain stay yours.',
   },
   {
     question: 'Can you manage a site built by someone else?',
@@ -130,21 +130,21 @@ const carePageFaqs = [
 const structuredData = [
   webPageSchema({
     path,
-    name: 'Website care and management in South Africa',
+    name: 'Monthly website plans in South Africa',
     description:
-      'Monthly website care from WEB-IN: hosting, domain, business email, updates, backups and support.',
+      'Monthly website plans from WEB-IN: hosting, domain, business email, updates, backups and support. Required with every website we build.',
   }),
   breadcrumbSchema([
     { label: 'Home', href: '/' },
-    { label: 'Website Care & Management', href: path },
+    { label: 'Monthly Website Plans', href: path },
   ]),
   faqSchema(carePageFaqs),
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${SITE_URL}${path}#service`,
-    name: 'Website care and management',
-    serviceType: 'Website care and management',
+    name: 'Monthly website plans',
+    serviceType: 'Monthly website plan',
     description:
       'Ongoing management of websites and web applications, including hosting, domain and DNS, business email within a mailbox allowance, security updates, backups where supported and support.',
     url: `${SITE_URL}${path}`,
@@ -152,7 +152,7 @@ const structuredData = [
     areaServed: { '@type': 'Country', name: 'South Africa' },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'WEB-IN website care plans',
+      name: 'WEB-IN monthly website plans',
       itemListElement: carePlans.map((plan) => ({ '@id': careOfferId(plan.id) })),
     },
   },
@@ -164,12 +164,12 @@ export default function WebsiteCareManagementPage() {
       <JsonLd data={structuredData} />
 
       <PageHero
-        eyebrow="Website Care & Management"
-        title="We build it. Then we keep it running."
-        description="Your website should not become another thing you have to worry about. We build it, manage the technical side and help keep it running."
+        eyebrow="Monthly Website Plans"
+        title="Monthly website plans: how we run your website."
+        description="Every website we build runs on one of these plans. It covers hosting, security, updates, backups, business email and support, so the site keeps working after launch."
         breadcrumb={[
           { label: 'Home', href: '/' },
-          { label: 'Website Care & Management', href: path },
+          { label: 'Monthly Website Plans', href: path },
         ]}
         accent="care"
       />
@@ -190,13 +190,13 @@ export default function WebsiteCareManagementPage() {
                   worst possible time.
                 </p>
                 <p>
-                  WEB-IN can take that over. You pay an agreed monthly fee, we manage the agreed
-                  technical services and handle the infrastructure bills included in that
-                  arrangement, and you keep ownership of your domain and your business content.
+                  WEB-IN runs it for you. The once-off build fee covers design and development; the
+                  monthly website plan covers hosting, domain and DNS, security, backups, business
+                  email and support. You keep ownership of your domain and your business content.
                 </p>
                 <p>
-                  Care is optional. You can buy the website without a plan and manage it yourself.
-                  This page explains exactly what the plans do and do not cover.
+                  Every website we build runs on one of these plans. This page explains exactly what
+                  they do and do not cover.
                 </p>
               </div>
             </Reveal>
@@ -282,7 +282,7 @@ export default function WebsiteCareManagementPage() {
                 <h2 className="text-display-sm leading-tight font-bold text-navy">What is not included</h2>
               </div>
               <p className="mt-4 text-base leading-relaxed text-body">
-                A care plan is not a retainer for unlimited development. It keeps the existing
+                A monthly website plan is not a retainer for unlimited development. It keeps the existing
                 website healthy. New work is quoted separately so the monthly fee stays predictable.
               </p>
             </Reveal>
@@ -295,6 +295,36 @@ export default function WebsiteCareManagementPage() {
                   </li>
                 ))}
               </ul>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 items-start">
+            <Reveal>
+              <h2 className="text-display-sm leading-tight font-bold text-navy">
+                Starting a new website? The plan starts at launch.
+              </h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="space-y-5 text-base leading-relaxed text-body">
+                <p>
+                  We quote the once-off build fee and the monthly website plan together, so you know
+                  the full cost before work starts. We recommend a plan based on the type of site you
+                  need, and you confirm it with the quote.
+                </p>
+                <p>
+                  At launch the plan switches on: hosting is set up, the domain and DNS point to the
+                  site, HTTPS is confirmed, mailboxes within the allowance are created and monitoring
+                  starts.
+                </p>
+                <p>
+                  New pages, new features and redesigns sit outside the plan and are quoted separately
+                  when you need them.
+                </p>
+              </div>
             </Reveal>
           </div>
         </Container>
@@ -349,7 +379,7 @@ export default function WebsiteCareManagementPage() {
           </Reveal>
           <Reveal>
             <p className="mt-8 text-center text-sm text-muted">
-              {carePlanBillingNote}{' '}
+              Every website we build runs on one of these plans.{' '}
               <Link href="/pricing#care-plans" className="font-medium text-brand hover:underline">
                 See the full price list
               </Link>
@@ -363,7 +393,7 @@ export default function WebsiteCareManagementPage() {
         eyebrow="Ongoing care"
         title="Hand the technical side to us."
         description="Tell us what the website runs on and which plan you are considering. We will confirm what is covered before you commit."
-        primaryHref="/contact?service=Business%20Website%20Care"
+        primaryHref="/contact?care=business-website-care"
         primaryLabel="Ask about a plan"
         secondaryHref="/pricing"
         secondaryLabel="Compare plans"

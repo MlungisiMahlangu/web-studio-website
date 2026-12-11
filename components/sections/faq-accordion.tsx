@@ -59,8 +59,8 @@ export function FaqPage({ categories }: { categories: FaqCategory[] }) {
       'blog': ['blog', 'cms', 'content management', 'article', 'articles', 'posts', 'news'],
       'social': ['social', 'social media', 'facebook', 'instagram', 'twitter', 'linkedin', 'tiktok'],
       'email': ['email', 'e-mail', 'mail', 'inbox', 'contact form'],
-      'security': ['security', 'secure', 'ssl', 'https', 'safe', 'po pia', 'po pia', 'privacy', 'data'],
-      'po pia': ['po pia', 'po pia', 'privacy', 'protection', 'data', 'gdpr', 'security'],
+      'security': ['security', 'secure', 'ssl', 'https', 'safe', 'popia', 'privacy', 'data'],
+      'popia': ['popia', 'po pia', 'privacy', 'protection', 'data', 'gdpr', 'security'],
       'revision': ['revision', 'revisions', 'change', 'changes', 'edit', 'edits', 'round', 'feedback'],
       'website': ['website', 'web site', 'site', 'web', 'page', 'pages'],
       'app': ['app', 'application', 'web app', 'web application', 'platform', 'system'],
@@ -226,7 +226,39 @@ export function FaqPage({ categories }: { categories: FaqCategory[] }) {
         </Section>
       ))}
 
+      {/* No results */}
+      {searchQuery.trim() && filteredCategories.length === 0 && (
+        <Section>
+          <Container narrow>
+            <div className="rounded-2xl border border-line bg-white p-8 sm:p-12 text-center shadow-card">
+              <p className="text-lg font-semibold text-navy">
+                No questions match &ldquo;{searchQuery.trim()}&rdquo;
+              </p>
+              <p className="mt-2 text-body">
+                Try a different word, or ask us directly.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-6 text-sm font-medium text-navy transition-colors hover:border-brand/30"
+                >
+                  Clear search
+                </button>
+                <Link
+                  href="/contact"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+                >
+                  Ask us directly
+                  <ArrowUpRight size={16} />
+                </Link>
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* Still Have a Question? */}
+      {filteredCategories.length > 0 && (
       <Section>
         <Container>
           <Reveal>
@@ -264,6 +296,7 @@ export function FaqPage({ categories }: { categories: FaqCategory[] }) {
           </Reveal>
         </Container>
       </Section>
+      )}
     </>
   )
 }

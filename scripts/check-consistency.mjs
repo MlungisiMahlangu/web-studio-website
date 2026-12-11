@@ -261,9 +261,9 @@ for (const file of repoFiles) {
 // 10. Care plans: flat prices, mailbox allowances and email wording
 const carePlansSource = await read(join(root, 'lib/care-plans.ts'))
 const expectedCarePlans = {
-  'essential-web-care': { price: 199, mailboxes: 5, storage: 5 },
-  'business-website-care': { price: 349, mailboxes: 10, storage: 15 },
-  'advanced-application-management': { price: 649, mailboxes: 20, storage: 30 },
+  'essential-website-care': { name: 'Essential Website Care', price: 199, mailboxes: 5, storage: 5 },
+  'business-website-care': { name: 'Business Website Care', price: 349, mailboxes: 10, storage: 15 },
+  'advanced-application-management': { name: 'Advanced Application Management', price: 649, mailboxes: 20, storage: 30 },
 }
 for (const [id, expected] of Object.entries(expectedCarePlans)) {
   const block = carePlansSource.split(`id: '${id}'`)[1]
@@ -272,11 +272,15 @@ for (const [id, expected] of Object.entries(expectedCarePlans)) {
     continue
   }
   const slice = block.slice(0, 4000)
+  const name = slice.match(/name:\s*'([^']+)'/)?.[1]
   const price = slice.match(/priceMonthly:\s*(\d+)/)?.[1]
   const priceLabel = slice.match(/priceLabel:\s*'([^']+)'/)?.[1]
   const mailboxes = slice.match(/emailMailboxes:\s*(\d+)/)?.[1]
   const storage = slice.match(/storageGb:\s*(\d+)/)?.[1]
   const emailLabel = slice.match(/emailLabel:\s*'([^']+)'/)?.[1]
+  if (name !== expected.name) {
+    fail(`lib/care-plans.ts: ${id} name is ${name}, expected ${expected.name}`)
+  }
   if (Number(price) !== expected.price) {
     fail(`lib/care-plans.ts: ${id} priceMonthly is ${price}, expected ${expected.price}`)
   }
@@ -303,7 +307,7 @@ for (const [id, expected] of Object.entries(expectedCarePlans)) {
 const careCopyFailures = [
   { label: 'an old care plan price', pattern: /R149|R299|R499|R548/ },
   { label: 'an old care plan name', pattern: /\bBasic Care\b|\bBusiness Care\b/ },
-  { label: 'a "from" price on a care plan', pattern: /(?:from|starting at)\s+R(?:199|349|649)\b/i },
+  { label: 'a "from" price on an individual plan', pattern: /(?:from|starting at)\s+R(?:349|649)\b/i },
   { label: 'email described as a separate service', pattern: /email(?: hosting)? (?:is|as) (?:a )?separate/i },
   { label: 'email described as excluded', pattern: /email[^.\n]{0,60}(?:not included|excluded)/i },
 ]
@@ -351,6 +355,83 @@ for (const [name, contents] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFul
   }
   if (!/website-care-management/.test(contents)) {
     fail(`${name} must link to /website-care-management`)
+  }
+  if (!/required|every website/i.test(contents)) {
+    fail(`${name} must state that the monthly website plan is required`)
+  }
+}
+
+// 10b. Required monthly website plan model
+if (!/export const planRequired\s*=\s*true/.test(carePlansSource)) {
+  fail('lib/care-plans.ts: planRequired must be true')
+}
+if (!/carePlanAliases[\s\S]*?'essential-web-care':\s*'essential-website-care'/.test(carePlansSource)) {
+  fail("lib/care-plans.ts: carePlanAliases must map 'essential-web-care' to 'essential-website-care'")
+}
+if (!/priceLine[\s\S]{0,160}entryPlan\.priceLabel/.test(carePlansSource)) {
+  fail('lib/care-plans.ts: costModel.priceLine must derive the entry price from the first plan')
+}
+for (const id of Object.keys(expectedCarePlans)) {
+  const block = carePlansSource.split(`id: '${id}'`)[1]?.slice(0, 4000) ?? ''
+  if (!/required:\s*true/.test(block)) {
+    fail(`lib/care-plans.ts: ${id} must set required: true`)
+  }
+  if (!/whyItsRequired:/.test(block)) {
+    fail(`lib/care-plans.ts: ${id} must explain why the plan is required`)
+  }
+}
+
+const retiredPlanCopy = [
+  { label: 'the retired "Essential Web Care" name', pattern: /\bEssential Web Care\b/ },
+  { label: 'the retired billing line', pattern: /Billed monthly in advance\.?\s*Cancel per the terms/i },
+  { label: '"Pay once"', pattern: /\bPay once\b/i },
+  { label: '"No monthly fee"', pattern: /no monthly fee/i },
+]
+const optionalNearPlan =
+  /(?:monthly|care|website|management)[^.\n]{0,20}plan[^.\n]{0,60}\boptional\b|\boptional\b[^.\n]{0,60}(?:monthly|care|website|management)[^.\n]{0,20}plan/i
+const withoutPlan = /without a (?:monthly |care |website )?plan/i
+const legalContext = /handover|hand over|cancel|terminat|ownership|own the|keep the/i
+for (const file of sourceFiles) {
+  const contents = await read(file)
+  for (const { label, pattern } of retiredPlanCopy) {
+    if (pattern.test(contents)) fail(`${rel(file)} contains ${label} (${pattern})`)
+  }
+  for (const line of contents.split('\n')) {
+    if (optionalNearPlan.test(line)) {
+      fail(`${rel(file)} calls the monthly website plan optional: ${line.trim().slice(0, 120)}`)
+    }
+    if (withoutPlan.test(line) && !legalContext.test(line)) {
+      fail(`${rel(file)} implies a website can run without a plan: ${line.trim().slice(0, 120)}`)
+    }
+  }
+}
+for (const file of sourceFiles) {
+  const relPath = rel(file).replaceAll('\\', '/')
+  if (relPath === 'lib/care-plans.ts') continue
+  const contents = await read(file)
+  if (contents.includes('essential-web-care')) {
+    fail(`${relPath} uses the retired plan id outside the alias map`)
+  }
+}
+
+const pricingSource = await read(join(root, 'app/pricing/page.tsx'))
+const homepageSource = await read(join(root, 'app/page.tsx'))
+const promoSources = [
+  await read(join(root, 'components/promo/home-deal-strip.tsx')),
+  await read(join(root, 'components/promo/pricing-deal-section.tsx')),
+]
+if (!/\+ monthly website plan\b/.test(pricingSource)) {
+  fail('app/pricing/page.tsx: package prices must carry the monthly plan companion line')
+}
+if (/\+ monthly website plan from|monthly website plan from/.test(homepageSource)) {
+  fail('app/page.tsx: build prices must not repeat the plan price')
+}
+if (!/costModel\.priceLine/.test(seoSource)) {
+  fail('lib/seo.ts: development offers must state the required monthly plan from costModel')
+}
+for (const contents of promoSources) {
+  if (!/monthly website plan from/.test(contents)) {
+    fail('promo components: sale prices must carry the monthly plan companion line')
   }
 }
 

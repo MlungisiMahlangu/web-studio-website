@@ -181,11 +181,12 @@ export default function AboutPage() {
               <p className="text-body leading-relaxed">
                 WEB-IN is an independent website design and development studio based
                 in {STUDIO_LOCATION}, working remotely with clients across South
-                Africa. We build business websites, online stores and custom web
-                applications. You deal directly with the person building your site —
-                no account managers and no hand-offs. Every project is quoted in rand
-                with a defined scope before work begins, prices start at R2,500, and
-                the full price list is published on our pricing page.
+                Africa. We design, develop and run business websites, online stores and
+                custom web applications: every build runs on a monthly website plan that
+                covers hosting, security, email and support. You deal directly with the
+                person building your site — no account managers and no hand-offs. Every
+                project is quoted in rand with a defined scope before work begins, prices
+                start at R2,500, and the full price list is published on our pricing page.
               </p>
             </div>
           </Reveal>

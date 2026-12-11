@@ -20,7 +20,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Website Design Process',
   description:
-    'How a WEB-IN website gets built: a clear seven-phase process from the first conversation through design, development, launch and optional ongoing care.',
+    'How a WEB-IN website gets built: a seven-phase process from first conversation through design, development, launch and the monthly website plan that runs it.',
   keywords: [
     'web development process',
     'website design workflow',
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     'website care and maintenance',
   ],
   alternates: alternatesFor('/process'),
-  openGraph: openGraphFor('/process', 'Website Design Process', 'How a WEB-IN website gets built: a clear seven-phase process from the first conversation through design, development, launch and optional ongoing care.'),
-  twitter: twitterFor('Website Design Process', 'How a WEB-IN website gets built: a clear seven-phase process from the first conversation through design, development, launch and optional ongoing care.'),
+  openGraph: openGraphFor('/process', 'Website Design Process', 'How a WEB-IN website gets built: a seven-phase process from first conversation through design, development, launch and the monthly website plan that runs it.'),
+  twitter: twitterFor('Website Design Process', 'How a WEB-IN website gets built: a seven-phase process from design and development to launch and the monthly website plan that runs it.'),
 }
 
 export default function ProcessPage() {
@@ -82,9 +82,9 @@ export default function ProcessPage() {
       <Section tight>
         <Container>
           <Reveal>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-0">
+            <div className="hidden lg:flex w-full items-center">
               {processPhases.map((phase, i) => (
-                <div key={phase.number} className="flex items-center gap-6 sm:flex-1">
+                <div key={phase.number} className="flex items-center gap-6 lg:flex-1">
                   <div className="flex items-center gap-3">
                     <span className="flex items-center justify-center w-10 h-10 rounded-full bg-brand text-white text-sm font-bold">
                       {phase.number}
@@ -94,7 +94,7 @@ export default function ProcessPage() {
                     </span>
                   </div>
                   {i < processPhases.length - 1 && (
-                    <div className="hidden sm:block flex-1 h-px bg-line mx-4" />
+                    <div className="hidden xl:block flex-1 h-px bg-line mx-4" />
                   )}
                 </div>
               ))}
@@ -245,7 +245,7 @@ export default function ProcessPage() {
             <SectionHeading
               eyebrow="After launch"
               title="Launch isn't necessarily the end."
-              description="Once your website is live, you can choose the level of support that makes sense for your business."
+              description="Once your website is live, the monthly website plan keeps it hosted, secure and supported. New work is quoted separately."
               className="mb-10"
             />
           </Reveal>
@@ -264,15 +264,15 @@ export default function ProcessPage() {
 
           <Reveal>
             <p className="text-sm text-body mb-4">
-              A care plan is optional. You can buy the website without a monthly plan
-              and manage it yourself, and major new work is quoted separately.
+              Every website we build runs on one of the monthly website plans. The plan covers
+              hosting, security, updates and support, and major new work is quoted separately.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href="/website-care-management"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-brand transition-colors duration-300"
               >
-                Compare care plans
+                See the monthly plans
                 <ArrowUpRight size={16} />
               </Link>
               <Link

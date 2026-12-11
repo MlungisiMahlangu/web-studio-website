@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { LandingPage } from '@/components/sections/landing-page'
-import { carePriceChoices } from '@/lib/care-plans'
+import { carePlans, carePriceChoices } from '@/lib/care-plans'
 import { alternatesFor, openGraphFor, twitterFor } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -31,12 +31,12 @@ const faqs = [
   {
     question: 'Will I be able to update the website myself?',
     answer:
-      'For sites that need regular content changes, we can structure the build around an editor-friendly setup and include a handover session. Small text and image changes are also covered by our monthly care plans if you would rather not touch the site yourself.',
+      'For sites that need regular content changes, we can structure the build around an editor-friendly setup and include a handover session. Small text and image changes are also covered by your monthly website plan if you would rather not touch the site yourself.',
   },
   {
     question: 'How much does web development cost in South Africa?',
     answer:
-      'A Starter Website is R2,500, a Business Website starts at R4,000 and an Online Store starts at R7,000. Custom web applications start at R10,000. The price depends on pages, features and integrations, and we quote the scope before work begins.',
+      `A Starter Website is R2,500, a Business Website starts at R4,000 and an Online Store starts at R7,000. Custom web applications start at R10,000. These are once-off build fees; every website also runs on a monthly plan from ${carePlans[0].priceLabel}/month. The price depends on pages, features and integrations, and we quote the scope before work begins.`,
   },
 ]
 
@@ -94,7 +94,7 @@ export default function WebDevelopmentSouthAfricaPage() {
             },
             {
               title: 'Website care',
-              text: `Managed hosting, business email within a mailbox allowance, security checks, backups and support after launch. Care plans are ${carePriceChoices} per month.`,
+              text: `Every website runs on a monthly website plan. It covers managed hosting, business email within a mailbox allowance, security checks, backups and support after launch. Plans are ${carePriceChoices} per month.`,
             },
           ],
         },

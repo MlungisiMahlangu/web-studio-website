@@ -122,7 +122,7 @@ export default function WebsiteRedesignSouthAfricaPage() {
           paragraphs: [
             'Search engines remember pages. If a redesign moves every URL without redirects, the traffic those pages earned disappears. We keep the structure where it makes sense and redirect the rest.',
             'Page titles, descriptions and headings are rewritten where needed but not thrown away for the sake of change. Content that already answers a customer question is an asset.',
-            'We also keep the technical basics intact: a sitemap, crawlable links, sensible page speed and a clear internal linking structure. These are not optional extras in a redesign; they are how the new site gets found.',
+            'We also keep the technical basics intact: a sitemap, crawlable links, sensible page speed and a clear internal linking structure. These are not extras in a redesign; they are how the new site gets found.',
           ],
         },
         {
@@ -130,8 +130,8 @@ export default function WebsiteRedesignSouthAfricaPage() {
           heading: 'A redesign is the start of a healthier site.',
           alt: true,
           paragraphs: [
-            `Once the new site is live, it needs the same care as any other. Content changes, software updates and periodic checks keep it useful. Optional care plans are ${carePriceChoices} per month depending on the site, and each includes business email within its mailbox allowance.`,
-            'You own the new website once the project is paid in full, including the code and content. There is no requirement to stay on a plan to keep the site running.',
+            `Once the new site is live, it runs on one of the monthly website plans: ${carePriceChoices} per month depending on the site. Each covers hosting, updates, checks, backups where supported, small changes and business email within the allowance.`,
+            'You own the new website once the project is paid in full, including the code and content. The domain stays in your name, and the monthly plan covers the site’s ongoing operation.',
             'If the redesign uncovers a bigger need, such as a store or a booking system, we scope that separately rather than quietly expanding the original project.',
           ],
         },

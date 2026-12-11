@@ -36,10 +36,10 @@ const homepageProjects = portfolioProjects.slice(0, 2)
 export const metadata = {
   title: 'Website Design & Development Johannesburg',
   description:
-    'WEB-IN designs and builds fast, mobile-first business websites, online stores and web apps in Johannesburg, South Africa. Websites from R2,500.',
+    'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500, plus a monthly plan that keeps it running.',
   alternates: alternatesFor('/'),
-  openGraph: openGraphFor('/', 'Website Design & Development Johannesburg', 'WEB-IN designs and builds fast, mobile-first business websites, online stores and web apps in Johannesburg, South Africa. Websites from R2,500.'),
-  twitter: twitterFor('Website Design & Development Johannesburg', 'WEB-IN designs and builds fast, mobile-first business websites, online stores and web apps in Johannesburg, South Africa. Websites from R2,500.'),
+  openGraph: openGraphFor('/', 'Website Design & Development Johannesburg', 'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500, plus a monthly plan that keeps it running.'),
+  twitter: twitterFor('Website Design & Development Johannesburg', 'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500, plus a monthly plan that keeps it running.'),
 }
 
 const jsonLd = [
@@ -168,10 +168,10 @@ export default function HomePage() {
                 WEB-IN is a small independent website design and development studio
                 based in Johannesburg, South Africa, working remotely with businesses
                 across the country. We build business websites, online stores and
-                custom web applications, and you deal directly with the person
-                building your site. Websites start at R2,500, every project is quoted
-                in rand with a defined scope before work begins, and the full price
-                list is published at web-in.co.za/pricing.
+                custom web applications, then run them on a monthly website plan, and
+                you deal directly with the person building your site. Websites start at
+                R2,500, every project is quoted in rand with a defined scope before work
+                begins, and the full price list is published at web-in.co.za/pricing.
               </p>
             </div>
           </Reveal>
@@ -187,7 +187,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="OUR SERVICES"
               title="Digital solutions for every business."
-              description="From starter websites and online stores to custom web applications, plus ongoing care after launch."
+              description="From starter websites and online stores to custom web applications, plus the monthly website plan that runs every site we build."
             />
           </Reveal>
 
@@ -234,9 +234,10 @@ export default function HomePage() {
               <div className="w-10 h-10 rounded-xl bg-blue-tint flex items-center justify-center mb-4">
                 <LifeBuoy size={20} className="text-brand" />
               </div>
-              <h3 className="text-base font-bold text-navy mb-1">Care & Management</h3>
+              <h3 className="text-base font-bold text-navy mb-1">Monthly Website Plans</h3>
               <p className="text-sm text-body leading-relaxed mb-3">
-                Monthly care that keeps your site running smoothly.
+                The cost of running your website: hosting, security, email and
+                support, every month.
               </p>
               <p className="text-sm font-semibold text-navy mb-4">
                 {carePlans[0].priceLabel}–{carePlans[carePlans.length - 1].priceLabel}
@@ -244,20 +245,20 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-navy">
-                  Managed hosting
+                  Runs every website we build
                 </span>
                 <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-navy">
                   Business email included
                 </span>
                 <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-navy">
-                  Month to month
+                  Hosting managed by WEB-IN
                 </span>
               </div>
               <Link
                 href="/website-care-management"
                 className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-hover transition-colors"
               >
-                View care plans
+                View monthly plans
                 <ArrowUpRight size={14} />
               </Link>
             </article>,
@@ -373,7 +374,7 @@ export default function HomePage() {
                 },
                 {
                   title: 'Ongoing support',
-                  text: 'We do not disappear after launch. Post-launch support and optional care plans keep your site running, with business email included.',
+                  text: 'We do not disappear after launch. Every site runs on a monthly website plan that keeps it hosted, updated and supported, with business email included.',
                 },
               ].map(({ title, text }) => (
                 <div
@@ -424,7 +425,7 @@ export default function HomePage() {
                   ['02', 'Design', 'We shape the structure, content and look around the agreed direction.'],
                   ['03', 'Develop', 'We build, test and refine the website against the approved scope.'],
                   ['04', 'Launch', 'We complete final checks, connect the domain and take the site live.'],
-                  ['05', 'Manage', 'If you choose a care plan, we keep hosting, email, updates and security running.'],
+                  ['05', 'Manage', 'From launch, your monthly website plan keeps hosting, security, updates and email running.'],
                   ['06', 'Grow', 'New pages, features and improvements are scoped as the business needs them.'],
                 ].map(([num, title, desc]) => (
                   <div key={num} className="relative flex gap-5 sm:gap-6">

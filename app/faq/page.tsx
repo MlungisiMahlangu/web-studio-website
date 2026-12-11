@@ -8,20 +8,20 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Website Design FAQ',
   description:
-    'Answers about website costs, timelines, ownership, payments, business email and care plans when working with WEB-IN in Johannesburg. Websites from R2,500 once-off.',
+    'Answers about website costs, timelines, ownership, payments, business email and monthly website plans at WEB-IN. Once-off builds from R2,500.',
   keywords: [
     'web development faq',
     'website design questions',
     'web development pricing faq',
     'website ownership faq',
-    'website care plan faq',
+    'monthly website plan faq',
     'business email website',
     'web design timeline',
     'website development process',
   ],
   alternates: alternatesFor('/faq'),
-  openGraph: openGraphFor('/faq', 'Website Design FAQ', 'Answers about website costs, timelines, ownership, payments, business email and care plans when working with WEB-IN in Johannesburg. Websites from R2,500 once-off.'),
-  twitter: twitterFor('Website Design FAQ', 'Answers about website costs, timelines, ownership, payments, business email and care plans when working with WEB-IN in Johannesburg. Websites from R2,500 once-off.'),
+  openGraph: openGraphFor('/faq', 'Website Design FAQ', 'Answers about website costs, timelines, ownership, payments, business email and monthly website plans at WEB-IN. Once-off builds from R2,500.'),
+  twitter: twitterFor('Website Design FAQ', 'Answers about website costs, timelines, ownership, payments, business email and monthly website plans at WEB-IN.'),
 }
 
 const faqJsonLd = [
@@ -29,7 +29,7 @@ const faqJsonLd = [
     path: '/faq',
     name: 'Website design FAQ',
     description:
-      'Answers about website costs, timelines, ownership, payments, business email and monthly care plans when working with WEB-IN.',
+      'Answers about website costs, timelines, ownership, payments, business email and monthly website plans when working with WEB-IN.',
   }),
   faqSchema(faqCategories.flatMap((category) => category.items)),
 ]
@@ -42,7 +42,7 @@ export default function FAQPage() {
       <PageHero
         eyebrow="FAQ"
         title={<>Good questions<br />deserve clear answers.</>}
-        description="Everything you need to know before starting a project with WEB-IN — from services and timelines to domains, ownership, business email, monthly care plans and what happens after you get in touch."
+        description="Everything you need to know before starting a project with WEB-IN — from services and timelines to domains, ownership, business email, monthly website plans and what happens after you get in touch."
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'FAQ', href: '/faq' },

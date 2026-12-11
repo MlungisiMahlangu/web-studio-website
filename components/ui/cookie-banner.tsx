@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
@@ -25,12 +26,9 @@ export default function CookieBanner() {
       <div className="rounded-2xl bg-white text-body p-5 shadow-xl border border-line">
         <p className="text-sm text-body leading-relaxed mb-4">
           We use cookies to improve your experience. By continuing, you agree to our{' '}
-          <a
-            href="https://www.web-in.co.za/cookie-policy"
-            className="text-brand underline underline-offset-2"
-          >
+          <Link href="/cookie-policy" className="text-brand underline underline-offset-2">
             cookie policy
-          </a>
+          </Link>
           .
         </p>
         <div className="flex items-center gap-2.5">

@@ -21,7 +21,7 @@ import {
   services,
   type FaqItem,
 } from './constants'
-import { carePlans, carePriceRange } from './care-plans'
+import { carePlans, carePriceRange, costModel } from './care-plans'
 import { BLACK_FRIDAY, isBlackFridayActive, promoDeals } from './promo'
 import type { Metadata } from 'next'
 
@@ -108,6 +108,7 @@ const offers = [
     '@type': 'Offer',
     '@id': offerId(service.slug),
     name: service.name,
+    description: `${service.summary} ${costModel.priceLine(service.priceLabel)}.`,
     price: service.priceValue,
     priceCurrency: 'ZAR',
     availability: 'https://schema.org/InStock',
@@ -143,7 +144,7 @@ const offers = [
   ...carePlans.map((plan) => ({
     '@type': 'Offer',
     '@id': careOfferId(plan.id),
-    name: `${plan.name} (monthly care plan)`,
+    name: `${plan.name} (monthly website plan)`,
     price: plan.priceMonthly,
     priceCurrency: 'ZAR',
     priceValidUntil: PRICE_VALID_UNTIL,
@@ -178,8 +179,8 @@ const careServiceNodes = carePlans.map((plan) => ({
   '@type': 'Service',
   '@id': careServiceId(plan.id),
   name: plan.name,
-  serviceType: 'Website care and management',
-  description: `${plan.description} ${plan.emailLabel}.`,
+  serviceType: 'Monthly website plan',
+  description: `${plan.description} ${plan.emailLabel}. Part of every website we build.`,
   url: `${SITE_URL}/website-care-management#${plan.id}`,
   provider: { '@id': ORG_ID },
   areaServed,
@@ -261,7 +262,7 @@ export function buildSiteGraph() {
         description: STUDIO_DESCRIPTION,
         email: STUDIO_EMAIL,
         telephone: STUDIO_PHONE,
-        priceRange: `R2,500 - R10,000+ once-off; care plans ${carePriceRange} per month`,
+        priceRange: `R2,500 - R10,000+ once-off; monthly website plans ${carePriceRange} per month`,
         currenciesAccepted: 'ZAR',
         paymentAccepted: 'Bank transfer, EFT',
         address: postalAddress,

@@ -1,6 +1,8 @@
-// Single source of truth for the monthly care and management plans.
+// Single source of truth for the monthly website plans.
 // Every card, comparison table, FAQ, JSON-LD offer and llms output reads from here.
-// Prices are flat monthly fees: never render "from" or "starting" for these plans.
+// A plan is required with every website we build, so plan copy must always present it as part of the project.
+// Prices are flat monthly fees per plan: reference the lowest plan as the entry point
+// through costModel.priceLine, never as "from" against an individual plan.
 //
 // MAILBOX ALLOWANCES: these are placeholders for the owner to confirm before launch.
 // Change the number here only; every page, table, schema and text file derives from it.
@@ -17,7 +19,10 @@ export interface CarePlan {
   priceMonthly: number
   priceLabel: string
   currency: 'ZAR'
+  // Kept in the data for the terms and FAQ copy; never rendered on the plan cards.
   billing: 'monthly, in advance'
+  required: true
+  whyItsRequired: string
   popular: boolean
   description: string
   idealFor: string
@@ -35,12 +40,15 @@ export interface CarePlan {
 
 export const carePlans: CarePlan[] = [
   {
-    id: 'essential-web-care',
-    name: 'Essential Web Care',
+    id: 'essential-website-care',
+    name: 'Essential Website Care',
     priceMonthly: 199,
     priceLabel: 'R199',
     currency: 'ZAR',
     billing: 'monthly, in advance',
+    required: true,
+    whyItsRequired:
+      'Even a simple website needs hosting, SSL, backups and security updates every month. This plan keeps them running and gives you small content changes and support.',
     popular: false,
     description:
       'Entry-level care for simple business websites, portfolios and smaller sites. We keep the technical side running so you can focus on the business.',
@@ -69,9 +77,9 @@ export const carePlans: CarePlan[] = [
     storageGb: 5,
     emailLabel: 'Includes up to 5 business email mailboxes',
     cta: {
-      label: 'Start with Essential',
-      href: '/contact?service=Essential%20Web%20Care',
-      formValue: 'Essential Web Care',
+      label: 'Choose this plan',
+      href: '/contact?care=essential-website-care',
+      formValue: 'Essential Website Care',
     },
   },
   {
@@ -81,14 +89,17 @@ export const carePlans: CarePlan[] = [
     priceLabel: 'R349',
     currency: 'ZAR',
     billing: 'monthly, in advance',
+    required: true,
+    whyItsRequired:
+      'A growing business site carries enquiries, email and customer trust. This plan adds closer monitoring, backup verification and a larger update allowance.',
     popular: true,
     description:
       'The recommended plan for small and growing businesses that depend on their website for enquiries and customer communication.',
     idealFor:
       'Businesses that depend on their website to generate enquiries, communicate with customers and maintain their online presence.',
-    inheritsFrom: 'Essential Web Care',
+    inheritsFrom: 'Essential Website Care',
     features: [
-      'Everything in Essential Web Care, plus:',
+      'Everything in Essential Website Care, plus:',
       '15 GB SSD storage',
       'More regular website maintenance',
       'Larger content-update allowance',
@@ -110,8 +121,8 @@ export const carePlans: CarePlan[] = [
     storageGb: 15,
     emailLabel: 'Includes up to 10 business email mailboxes',
     cta: {
-      label: 'Choose Business Website Care',
-      href: '/contact?service=Business%20Website%20Care',
+      label: 'Choose this plan',
+      href: '/contact?care=business-website-care',
       formValue: 'Business Website Care',
     },
   },
@@ -122,6 +133,9 @@ export const carePlans: CarePlan[] = [
     priceLabel: 'R649',
     currency: 'ZAR',
     billing: 'monthly, in advance',
+    required: true,
+    whyItsRequired:
+      'Stores, booking systems and applications depend on hosting, databases, integrations and updates that need attention every month.',
     popular: false,
     description:
       'Technical management for online stores, booking platforms, dashboards and custom applications. Each application is assessed before we accept it.',
@@ -159,7 +173,7 @@ export const carePlans: CarePlan[] = [
     emailLabel: 'Includes up to 20 business email mailboxes',
     cta: {
       label: 'Request an assessment',
-      href: '/contact?service=Advanced%20Application%20Management',
+      href: '/contact?care=advanced-application-management',
       formValue: 'Advanced Application Management',
     },
   },
@@ -167,9 +181,34 @@ export const carePlans: CarePlan[] = [
 
 const careLabels = carePlans.map((plan) => plan.priceLabel)
 const lastCareLabel = careLabels[careLabels.length - 1]
+const entryPlan = carePlans[0]
+
+// The plan is part of every project from the start.
+export const planRequired = true
+
+// Every website price on the site is a once-off build fee plus a required monthly plan.
+// Copy derives from here so the two parts of the cost can never drift apart.
+export const costModel = {
+  short:
+    'Once-off build fee + a monthly website plan that keeps your website hosted, secure and managed.',
+  priceLine: (buildPriceLabel: string) =>
+    `${buildPriceLabel} once-off + monthly website plan from ${entryPlan.priceLabel}/month`,
+  explainer:
+    'A website is not a one-off purchase. The once-off fee covers the design and build. After launch, hosting, security updates, backups, business email and support all continue every month, so every website we build runs on one of the monthly website plans.',
+  faq: {
+    question: 'Do I need a monthly website plan?',
+    answer: `Yes. The once-off fee covers design and development only. Hosting, security updates, backups, business email and support are ongoing, so every website we build runs on a monthly plan, from ${entryPlan.priceLabel}/month. The plan is included in your quote from the start, and third-party infrastructure for custom applications is quoted separately where needed.`,
+  },
+}
+
+// Old links, bookmarks and form values still resolve. Do not redirect them.
+export const carePlanAliases: Record<string, string> = {
+  'essential-web-care': 'essential-website-care',
+  'essential web care': 'essential-website-care',
+}
 
 export const carePlanNote =
-  'Care plans are optional. You can buy a website without one, and you can cancel or change plans with notice as set out in the terms.'
+  'Every website we build runs on one of these plans: it keeps the site hosted, secure, updated and supported. You can move between plans as the website grows, and cancellation and handover follow the terms.'
 
 // Derived so page copy never hard-codes a monthly care price.
 export const carePriceChoices =
@@ -180,11 +219,11 @@ export const carePriceChoices =
 export const carePriceRange = `${careLabels[0]} - ${lastCareLabel}`
 
 export const carePlanBillingNote =
-  'Monthly plans are billed in advance. Prices are in South African rand (ZAR).'
+  'The monthly website plan runs every website we build and is billed monthly in advance. Billing, cancellation and handover are set out in the terms. All prices are in South African rand (ZAR).'
 
 // Shared email wording: every plan includes business email within an allowance.
 export const EMAIL_SUMMARY =
-  'Every care plan includes business email on your own domain within the plan’s mailbox allowance. Email is arranged on a provider that suits the website: shared hosting may include mailboxes, while platforms such as Vercel or Netlify do not host email, so a separate mail provider is used and managed as part of your plan.'
+  'Every monthly website plan includes business email on your own domain within the plan’s mailbox allowance. Email is arranged on a provider that suits the website: shared hosting may include mailboxes, while platforms such as Vercel or Netlify do not host email, so a separate mail provider is used and managed as part of your plan.'
 
 export const EMAIL_SETUP_STEPS = [
   'Mailboxes created on your own domain',

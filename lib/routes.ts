@@ -29,7 +29,7 @@ export const publicRoutes: PublicRoute[] = [
     lastModified: LAST_UPDATED,
     title: 'Services and pricing',
     description:
-      `The full WEB-IN price list: Starter Website R2,500, Business Website from R4,000, Online Store from R7,000, Website Redesign from R2,500 and Custom Web Application from R10,000, all once-off, plus optional monthly care plans at ${carePriceChoices}.`,
+      `The full WEB-IN price list: Starter Website R2,500, Business Website from R4,000, Online Store from R7,000, Website Redesign from R2,500 and Custom Web Application from R10,000, all once-off. Every build runs on a monthly website plan at ${carePriceChoices}.`,
   },
   {
     path: '/website-care-management',
@@ -38,7 +38,7 @@ export const publicRoutes: PublicRoute[] = [
     lastModified: LAST_UPDATED,
     title: 'Website care and management',
     description:
-      `Monthly website care at ${carePriceChoices}: managed hosting, business email within an allowance, security updates, backups and support, with no requirement to take a plan.`,
+      `Monthly website plans at ${carePriceChoices}: managed hosting, business email within an allowance, security updates, backups and support. Required with every website we build.`,
   },
   {
     path: '/work',
@@ -100,7 +100,7 @@ export const publicRoutes: PublicRoute[] = [
     lastModified: LAST_UPDATED,
     title: 'What a website costs in South Africa',
     description:
-      'Website prices in South Africa, what each package includes and the factors that change the final cost.',
+      'Website prices in South Africa, what the once-off build includes, the monthly website plan and the factors that change the final cost.',
   },
   {
     path: '/about',
@@ -118,7 +118,7 @@ export const publicRoutes: PublicRoute[] = [
     lastModified: CONTENT_UPDATED,
     title: 'How the process works',
     description:
-      'The seven WEB-IN project phases, from discovery and definition through design, development, launch, monthly care and future improvements.',
+      'The seven WEB-IN project phases, from discovery and definition through design, development, launch, the monthly website plan that runs the site and future improvements.',
   },
   {
     path: '/faq',
@@ -127,7 +127,7 @@ export const publicRoutes: PublicRoute[] = [
     lastModified: CONTENT_UPDATED,
     title: 'Frequently asked questions',
     description:
-      'Answers about website costs, timelines, ownership, payments, business email and monthly care plans in South Africa.',
+      'Answers about website costs, timelines, ownership, payments, business email and monthly website plans in South Africa.',
   },
   {
     path: '/blog',

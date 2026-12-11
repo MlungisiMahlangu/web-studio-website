@@ -1,4 +1,5 @@
 import { services, type FaqItem } from './constants'
+import { carePlans } from './care-plans'
 import { BLACK_FRIDAY, formatZAR, isBlackFridayActive } from './promo-config'
 
 export {
@@ -98,7 +99,7 @@ const dealPricePhrase = promoDeals
 
 export const blackFridayFaq: FaqItem = {
   question: 'How does the Black Friday offer work?',
-  answer: `Four once-off packages are reduced until ${BLACK_FRIDAY.endDateLabel}, limited to ${BLACK_FRIDAY.slotsTotal} projects: ${dealPricePhrase}. Website Redesign, add-ons, domains and monthly care plans are not included. Scope, timelines, revisions and support stay as listed for each package, and normal prices apply again after the offer ends.`,
+  answer: `Four once-off packages are reduced until ${BLACK_FRIDAY.endDateLabel}, limited to ${BLACK_FRIDAY.slotsTotal} projects: ${dealPricePhrase}. Website Redesign, add-ons, domains and monthly website plans are not included. The discount applies to the once-off build fee; every website still runs on a monthly website plan from ${carePlans[0].priceLabel}/month. Scope, timelines, revisions and support stay as listed for each package, and normal prices apply again after the offer ends.`,
 }
 
 export function withBlackFridayFaq(faqs: FaqItem[]): FaqItem[] {

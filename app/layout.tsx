@@ -127,7 +127,25 @@ export default function RootLayout({
         {/* Progressive enhancement flag: reveal animations only hide content when JS runs. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html: `document.documentElement.classList.add('js');
+(function () {
+  var frame = null;
+  function revealInView() {
+    var nodes = document.querySelectorAll('[data-reveal]:not([data-visible="true"])');
+    for (var i = 0; i < nodes.length; i++) {
+      var rect = nodes[i].getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        nodes[i].setAttribute('data-visible', 'true');
+      }
+    }
+  }
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(function () { frame = null; revealInView(); });
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('load', function () { setTimeout(revealInView, 1800); });
+})();`,
           }}
         />
         <JsonLd data={buildSiteGraph()} />

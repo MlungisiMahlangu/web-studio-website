@@ -22,7 +22,7 @@ const serviceLinks = [
   { label: 'Affordable website design', href: '/affordable-website-design-south-africa' },
   { label: 'Website redesign', href: '/website-redesign-south-africa' },
   { label: 'What a website costs', href: '/website-cost-south-africa' },
-  { label: 'Website care & management', href: '/website-care-management' },
+  { label: 'Monthly website plans', href: '/website-care-management' },
   { label: 'All services and prices', href: '/pricing' },
 ]
 
@@ -49,8 +49,8 @@ export default function Footer() {
             </div>
             <p className="text-white/50 text-sm leading-relaxed max-w-[280px] mb-6">
               Independent web development studio building fast, mobile-first websites
-              and web applications for South African businesses, with optional monthly
-              care that includes business email.
+              and web applications for South African businesses, then running them on
+              a monthly website plan that includes hosting, business email and support.
             </p>
             {SOCIAL_LINKS.length > 0 && (
               <ul className="flex flex-wrap gap-x-4 gap-y-2">
@@ -122,7 +122,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} WEB-IN. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             {legalLinks.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-white/60 transition-colors duration-200">
+              <Link key={l.href} href={l.href} className="hover:text-white transition-colors duration-200">
                 {l.label}
               </Link>
             ))}

@@ -27,7 +27,7 @@ const tocItems = [
   { id: 'project-scope', label: 'Project scope' },
   { id: 'payment-terms', label: 'Payment terms' },
   { id: 'promotional-offers', label: 'Promotional offers' },
-  { id: 'care-plans', label: 'Care plans' },
+  { id: 'care-plans', label: 'Monthly website plans' },
   { id: 'business-email', label: 'Business email' },
   { id: 'revisions', label: 'Revisions' },
   { id: 'content', label: 'Content' },
@@ -113,7 +113,8 @@ export default function TermsPage() {
                 <li>A deposit is required before development begins.</li>
                 <li>The balance is due upon completion, before the website goes live.</li>
                 <li>Payment methods include EFT and other agreed-upon methods.</li>
-                <li>Monthly care plans are billed in advance. Prices are in South African rand (ZAR).</li>
+                <li>Every website we build runs on a required monthly website plan, billed monthly in advance from launch.</li>
+                <li>Prices are in South African rand (ZAR). A quote states the once-off build fee and the monthly plan fee separately.</li>
               </ul>
 
               <h2 id="promotional-offers">Promotional offers</h2>
@@ -125,7 +126,7 @@ export default function TermsPage() {
               </p>
               <p>
                 Unless the offer states otherwise, it does not apply to Website Redesign,
-                monthly care plans, add-ons, domains or third-party costs. Promotional
+                monthly website plans, add-ons, domains or third-party costs. Promotional
                 offers cannot be combined with other discounts and cannot be applied
                 retroactively to existing quotes, paid projects or work already agreed.
               </p>
@@ -137,14 +138,15 @@ export default function TermsPage() {
                 section, the promotion&apos;s stated terms apply for that promotion.
               </p>
 
-              <h2 id="care-plans">Care plans</h2>
+              <h2 id="care-plans">Monthly website plans</h2>
               <p>
-                Care plans are optional. You can buy a website without a monthly plan and
-                manage it yourself. The monthly fee covers the services listed for the
-                selected plan, including managed hosting arrangements, security and uptime
-                checks, backups where the hosting environment supports them, the content
-                allowance, business email within the plan&apos;s mailbox allowance and
-                support within the stated response target.
+                Every website we build runs on one of our monthly website plans from
+                launch. The plan is required, not an add-on: it covers managed hosting and
+                deployment, domain and DNS configuration, SSL/HTTPS, uptime and security
+                checks, backups where the hosting environment supports them, updates, the
+                content allowance, business email within the plan&apos;s mailbox allowance
+                and support within the stated response target. The once-off build fee covers
+                design and development and does not include these ongoing services.
               </p>
               <p>Prices are flat monthly fees:</p>
               <ul>
@@ -161,17 +163,19 @@ export default function TermsPage() {
                 APIs and premium software, are quoted or billed separately where necessary.
               </p>
               <p>
-                Plans may be cancelled or changed with written notice before the next
-                billing date. Fees already paid for a billing period are not refunded unless
-                required by law.
+                Plan fees are billed monthly in advance, starting when the website launches.
+                If a plan is not paid, we may suspend hosting, email and related services
+                after giving you reasonable written notice so you have a chance to resolve
+                it. Cancellation and handover follow the termination section below. Fees
+                already paid for a billing period are not refunded unless required by law.
               </p>
 
               <h2 id="business-email">Business email</h2>
               <p>
-                Business email is included in every care plan on your own domain, within
-                the mailbox allowance for that plan. Setup includes creating the mailboxes,
-                configuring MX, SPF, DKIM and DMARC records and basic troubleshooting for
-                the mailboxes in the allowance.
+                Business email is included in every monthly website plan on your own
+                domain, within the mailbox allowance for that plan. Setup includes creating
+                the mailboxes, configuring MX, SPF, DKIM and DMARC records and basic
+                troubleshooting for the mailboxes in the allowance.
               </p>
               <p>
                 Mailbox allowances are shared fairly. Reasonable storage and normal
@@ -203,9 +207,9 @@ export default function TermsPage() {
               <p>
                 We do not include a free domain. Domains can be registered in your name as
                 an add-on, or you may provide a domain you already own. Domain registration
-                and renewal costs are separate from both the project fee and the monthly
-                care plan. We can manage configuration and the renewal process on your
-                behalf without taking ownership of the domain.
+                and renewal costs are separate from both the once-off build fee and the
+                monthly website plan. We can manage configuration and the renewal process on
+                your behalf without taking ownership of the domain.
               </p>
 
               <h2 id="ownership">Ownership</h2>
@@ -217,10 +221,10 @@ export default function TermsPage() {
 
               <h2 id="support">Support</h2>
               <p>
-                Each development package includes a post-launch support period for minor
-                adjustments. Ongoing maintenance is optional and available through the
-                monthly care plans described above. A website bought without a care plan
-                remains yours to keep and manage.
+                Each development package includes a defined post-launch support period for
+                minor adjustments. After that, your monthly website plan covers ongoing
+                maintenance, updates, business email and support as described above. The
+                website, its content and your domain remain yours.
               </p>
 
               <h2 id="liability">Limitation of liability</h2>
@@ -236,10 +240,11 @@ export default function TermsPage() {
               <h2 id="termination">Termination</h2>
               <p>
                 Either party may terminate the agreement with written notice. In the event
-                of termination, payment is due for work completed up to that point. For care
-                plans, we agree a handover of files, domain access, DNS records and mailboxes
-                so the site can continue elsewhere. Mailbox data is handled in line with the
-                email provider&apos;s export and retention options at the time of cancellation.
+                of termination, payment is due for work completed up to that point. For
+                monthly website plans, we agree a handover of files, domain access, DNS
+                records and mailboxes so the site can continue elsewhere. Mailbox data is
+                handled in line with the email provider&apos;s export and retention options
+                at the time of cancellation.
               </p>
 
               <h2 id="contact">Contact</h2>
