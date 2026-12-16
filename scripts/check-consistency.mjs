@@ -383,6 +383,15 @@ if (!/source:\s*'\/website-care-management\/:path\*',\s*destination:\s*'\/pricin
   fail('next.config.mjs: /website-care-management/:path* must also redirect permanently to /pricing')
 }
 
+// 9c. Retired /services/:slug links must land on the matching pricing card anchor
+if (!/source:\s*'\/services\/:slug',\s*destination:\s*'\/pricing#:slug',\s*permanent:\s*true/.test(nextConfig)) {
+  fail("next.config.mjs: /services/:slug must redirect to /pricing#:slug (matching the card ids)")
+}
+const pricingCardsSource = await read(join(root, 'app/pricing/page.tsx'))
+if (!/id=\{svc\.slug\}/.test(pricingCardsSource)) {
+  fail('app/pricing/page.tsx: service cards must keep id={svc.slug} so /services/:slug redirects land on them')
+}
+
 // 10. Icon files, declared sizes and the manifest must agree
 const pngDimensions = async (file) => {
   const buffer = await readFile(file)
