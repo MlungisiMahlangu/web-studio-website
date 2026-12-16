@@ -4,8 +4,6 @@ import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { PageHero } from '@/components/ui/page-hero'
 import { Reveal } from '@/components/ui/reveal'
-import { PromoThankYouNote } from '@/components/promo/thank-you-note'
-import { carePlans } from '@/lib/care-plans'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -36,7 +34,6 @@ export default function ThankYouPage() {
       {/* What happens next */}
       <Section>
         <Container narrow>
-          <PromoThankYouNote />
           <Reveal>
             <div className="text-center mb-12">
               <div className="flex justify-center mb-8">
@@ -82,14 +79,6 @@ export default function ThankYouPage() {
                 </div>
               </div>
             </div>
-          </Reveal>
-
-          <Reveal delay={150}>
-            <p className="mt-10 mx-auto max-w-2xl rounded-2xl border border-line bg-surface px-6 py-4 text-sm leading-relaxed text-body">
-              Every website we build runs on a monthly website plan, from{' '}
-              {carePlans[0].priceLabel}/month. We will include the right plan for your
-              project in the quote.
-            </p>
           </Reveal>
 
           <Reveal delay={200}>
