@@ -13,7 +13,6 @@ import {
   Clock,
   RefreshCw,
   LifeBuoy,
-  Wallet,
 } from 'lucide-react'
 import {
   services,
@@ -98,33 +97,6 @@ export default function PricingPage() {
           </p>
         </Container>
       </div>
-
-      {/* How pricing works */}
-      <Section tight>
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="How pricing works"
-              title="One once-off build fee."
-              description="Every project is a once-off fee, quoted in rand with a defined scope before work begins."
-              className="mb-8"
-            />
-          </Reveal>
-          <Reveal>
-            <div className="mx-auto flex max-w-3xl flex-col rounded-2xl border border-line bg-white p-7 shadow-card sm:p-8">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-tint">
-                <Wallet aria-hidden="true" className="h-5 w-5 text-brand" />
-              </span>
-              <h3 className="mt-5 text-xl font-bold text-navy">You pay for the build, once.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-body">
-                You pay a once-off fee for design and development. When it is paid in full, your
-                website, its content and your domain are yours. Hosting, domain and business email
-                options are discussed and confirmed in your quote.
-              </p>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
 
       {/* Which one do I need? */}
       <Section alt>
