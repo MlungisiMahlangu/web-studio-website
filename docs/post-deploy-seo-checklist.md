@@ -46,7 +46,7 @@ The sitemap must list only `https://www.web-in.co.za/...` URLs, with no duplicat
 2. **URL Inspection** → `https://www.web-in.co.za/` → **Test live URL**.
 3. Confirm the fetched page shows the new content, the user-declared canonical and Google-selected canonical are `https://www.web-in.co.za/`, and the favicon links point to the icon files above.
 4. **Request indexing** for the homepage.
-5. Repeat URL Inspection + Request indexing for `/pricing`, `/contact`, `/website-care-management` and the six service landing pages.
+5. Repeat URL Inspection + Request indexing for `/pricing`, `/contact` and the six service landing pages.
 
 ## 5. Sitemaps
 
@@ -63,7 +63,7 @@ Search Console → Pages → **Why pages aren't indexed**. Check:
 
 ## 7. Do not use the Removals tool
 
-Do not remove the old homepage or old URLs with the Removals tool. The goal is to consolidate signals through permanent redirects, canonicals and the sitemap, not to hide the old result.
+Do not remove the old homepage or old URLs with the Removals tool. The goal is to consolidate signals through permanent redirects, canonicals and the sitemap, not to hide the old result. The one exception is the retired `/website-care-management` URL, which redirects permanently to `/pricing` and may be temporarily hidden in Removals — see `docs/POST-DEPLOY-PLAN-REMOVAL.md`.
 
 ## 8. Old Vercel host in Google
 

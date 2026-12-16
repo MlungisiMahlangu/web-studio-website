@@ -52,7 +52,7 @@ for (const file of sourceFiles) {
   }
 }
 
-// 2. Service prices in constants
+// 2. Service prices in constants (once-off builds only)
 const expectedPrices = {
   'starter-website': 2500,
   'business-website': 4000,
@@ -82,6 +82,7 @@ const stalePricePatterns = [
   /R4,000\s*-\s*R8,000/,
   /R7,000\s*-\s*R15,000/,
   /R208-R333/,
+  /\bR(?:1,999|3,499|6,399|9,299)\b/,
 ]
 for (const file of sourceFiles) {
   const contents = await read(file)
@@ -132,21 +133,30 @@ for (const route of routePaths) {
   } catch {
     continue
   }
-  const title = page.match(/^\s{2}title:\s*['"`]([^'"`]+)['"`]/m)
-  const description = page.match(/description:\s*['"`]([^'"`]+)['"`]/)
-  if (title && /WEB-IN/i.test(title[1])) {
+  const metadataIndex = page.indexOf('export const metadata')
+  const metadataSource = metadataIndex === -1 ? '' : page.slice(metadataIndex)
+  const resolveConst = (name) => {
+    const match = page.match(new RegExp(`const\\s+${name}\\s*=\\s*\\n?\\s*['"\`]([^'"\`]+)['"\`]`))
+    return match ? match[1] : undefined
+  }
+  const titleLiteral = metadataSource.match(/^\s{2}title:\s*['"`]([^'"`]+)['"`]/m)
+  const titleVar = metadataSource.match(/^\s{2}title:\s*(\w+),/m)
+  const titleValue = titleLiteral?.[1] ?? (titleVar ? resolveConst(titleVar[1]) : undefined)
+  const descriptionLiteral = metadataSource.match(/^\s{2}description:\s*['"`]([^'"`]+)['"`]/m)
+  const descriptionVar = metadataSource.match(/^\s{2}description:\s*(\w+),/m)
+  const descriptionValue = descriptionLiteral?.[1] ?? (descriptionVar ? resolveConst(descriptionVar[1]) : undefined)
+  if (titleValue && /WEB-IN/i.test(titleValue)) {
     fail(`${rel(pageFile)}: metadata title already contains the brand; the layout template appends it`)
   }
-  if (title) {
-    const rendered = `${title[1]} | WEB-IN`
+  if (titleValue) {
+    const rendered = `${titleValue} | WEB-IN`
     if (rendered.length > 65) warn(`${rel(pageFile)}: title renders at ${rendered.length} chars: "${rendered}"`)
   }
-  if (description) {
-    if (description[1].length < 110 || description[1].length > 170) {
-      warn(`${rel(pageFile)}: description is ${description[1].length} chars`)
+  if (descriptionValue) {
+    if (descriptionValue.length < 110 || descriptionValue.length > 170) {
+      warn(`${rel(pageFile)}: description is ${descriptionValue.length} chars`)
     }
-  }
-  if (!description && page.includes('export const metadata')) {
+  } else if (page.includes('export const metadata')) {
     warn(`${rel(pageFile)}: metadata has no description string`)
   }
 }
@@ -172,7 +182,7 @@ for (const entry of routeEntries) {
     fail('lib/routes.ts: /contact/thank-you must not be listed (it is noindex)')
   }
 }
-for (const removed of ['/services', '/services/']) {
+for (const removed of ['/services', '/services/', '/website-care-management']) {
   if (routePaths.includes(removed)) fail(`lib/routes.ts: removed route ${removed} is still listed`)
 }
 const thankYouPage = await read(join(root, 'app/contact/thank-you/page.tsx'))
@@ -183,7 +193,7 @@ if (!/follow:\s*false/.test(thankYouPage)) {
   fail('app/contact/thank-you/page.tsx must set robots.follow = false')
 }
 
-// 6b. llms files must carry the AI guidance sections and read care prices from data
+// 6b. llms files must carry the AI guidance sections
 const llmsSources = {
   'llms.txt': await read(join(root, 'app/llms.txt/route.ts')),
   'llms-full.txt': await read(join(root, 'app/llms-full.txt/route.ts')),
@@ -197,14 +207,89 @@ for (const [name, contents] of Object.entries(llmsSources)) {
   }
 }
 
-// 6c. Care plan prices may only be written in lib/care-plans.ts
-for (const file of sourceFiles) {
-  if (rel(file).replaceAll('\\', '/') === 'lib/care-plans.ts') continue
-  const contents = await read(file)
-  if (/R(?:99|199|229|349|499|649)\b/.test(contents)) {
-    fail(
-      `${rel(file)} hard-codes a care plan price; read carePlans or carePriceChoices from lib/care-plans.ts`,
-    )
+// 6c. Retired monthly website plans and the Black Friday campaign must not return.
+// Scans app/, components/, lib/ and text files in public/ for the retired terms.
+const bannedTerms = [
+  'monthly',
+  'per month',
+  '/month',
+  '/mo',
+  'care plan',
+  'care-plan',
+  'carePlan',
+  'Website Care',
+  'Essential Website Care',
+  'Business Website Care',
+  'Advanced Application Management',
+  'website plan',
+  'monthly plan',
+  'plan fee',
+  'management fee',
+  'R99',
+  'R229',
+  'mailbox allowance',
+  'emailShort',
+  'carePriceChoices',
+  'costModel',
+  'website-care-management',
+  '?care=',
+  'careService',
+  'Black Friday',
+  'BLACK_FRIDAY',
+  'BLACKFRIDAY',
+  'black-friday',
+  'promo',
+  'countdown',
+  'deal',
+  'announcement',
+  'expiry',
+  'promo-active',
+  '--promo-bar-h',
+].map((term) => ({ term, pattern: new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }))
+
+const scanExtensions = /\.(ts|tsx|js|mjs|cjs|jsx|json|md|mdx|txt|ya?ml|css)$/
+const scanFiles = (await walk(join(root, 'app')))
+  .concat(await walk(join(root, 'components')))
+  .concat(await walk(join(root, 'lib')))
+  .concat(await walk(join(root, 'public')))
+  .filter((file) => scanExtensions.test(file) && !file.endsWith('pnpm-lock.yaml'))
+
+// Allowed exceptions, kept deliberately narrow.
+const blogLines = (await read(join(root, 'lib/blog-data.ts'))).split('\n')
+const payfastStart = blogLines.findIndex((line) =>
+  line.includes("slug: 'payfast-yoco-ozow-online-store-south-africa'"),
+)
+const nextSlugAfterPayfast = payfastStart === -1
+  ? -1
+  : blogLines.findIndex((line, index) => index > payfastStart && /^\s*slug:\s*'/.test(line))
+const payfastEnd = nextSlugAfterPayfast === -1 ? blogLines.length : nextSlugAfterPayfast
+
+function isAllowedTerm(relPath, lineIndex, line, term) {
+  if (term !== 'monthly') return false
+  // Sitemap / route change-frequency values.
+  if ((relPath === 'lib/routes.ts' || relPath === 'app/sitemap.ts') && /changeFrequency/.test(line)) {
+    return true
+  }
+  // Payment-provider fees (monthly or setup fees) in the PayFast/Yoco/Ozow article.
+  if (relPath === 'lib/blog-data.ts' && payfastStart !== -1) {
+    const inPayfast = lineIndex >= payfastStart && lineIndex < payfastEnd
+    if (inPayfast && /monthly (?:or setup fees|sales)/.test(line)) return true
+  }
+  // Date formatting code that formats a month name.
+  if (/toLocaleDateString|month:\s*'(?:long|short|numeric|2-digit)'/.test(line)) return true
+  return false
+}
+
+for (const file of scanFiles) {
+  const relPath = rel(file).replaceAll('\\', '/')
+  const lines = (await read(file)).split('\n')
+  for (let lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+    const line = lines[lineIndex]
+    for (const { term, pattern } of bannedTerms) {
+      if (!pattern.test(line)) continue
+      if (isAllowedTerm(relPath, lineIndex, line, term)) continue
+      fail(`${relPath}:${lineIndex + 1} contains retired term "${term}": ${line.trim().slice(0, 120)}`)
+    }
   }
 }
 
@@ -258,184 +343,7 @@ for (const file of repoFiles) {
   }
 }
 
-// 10. Care plans: flat prices, mailbox allowances and email wording
-const carePlansSource = await read(join(root, 'lib/care-plans.ts'))
-const expectedCarePlans = {
-  'essential-website-care': { name: 'Essential Website Care', price: 99, mailboxes: 5, storage: 5 },
-  'business-website-care': { name: 'Business Website Care', price: 229, mailboxes: 10, storage: 15 },
-  'advanced-application-management': { name: 'Advanced Application Management', price: 499, mailboxes: 20, storage: 30 },
-}
-for (const [id, expected] of Object.entries(expectedCarePlans)) {
-  const block = carePlansSource.split(`id: '${id}'`)[1]
-  if (!block) {
-    fail(`lib/care-plans.ts: care plan '${id}' not found`)
-    continue
-  }
-  const slice = block.slice(0, 4000)
-  const name = slice.match(/name:\s*'([^']+)'/)?.[1]
-  const price = slice.match(/priceMonthly:\s*(\d+)/)?.[1]
-  const priceLabel = slice.match(/priceLabel:\s*'([^']+)'/)?.[1]
-  const mailboxes = slice.match(/emailMailboxes:\s*(\d+)/)?.[1]
-  const storage = slice.match(/storageGb:\s*(\d+)/)?.[1]
-  const emailLabel = slice.match(/emailLabel:\s*'([^']+)'/)?.[1]
-  if (name !== expected.name) {
-    fail(`lib/care-plans.ts: ${id} name is ${name}, expected ${expected.name}`)
-  }
-  if (Number(price) !== expected.price) {
-    fail(`lib/care-plans.ts: ${id} priceMonthly is ${price}, expected ${expected.price}`)
-  }
-  if (priceLabel !== `R${expected.price}`) {
-    fail(`lib/care-plans.ts: ${id} priceLabel is ${priceLabel}, expected R${expected.price}`)
-  }
-  if (Number(mailboxes) !== expected.mailboxes) {
-    fail(`lib/care-plans.ts: ${id} emailMailboxes is ${mailboxes}, expected ${expected.mailboxes}`)
-  }
-  if (Number(storage) !== expected.storage) {
-    fail(`lib/care-plans.ts: ${id} storageGb is ${storage}, expected ${expected.storage}`)
-  }
-  if (!slice.includes(`'${expected.storage} GB SSD storage'`)) {
-    fail(`lib/care-plans.ts: ${id} features must include '${expected.storage} GB SSD storage'`)
-  }
-  if (!/emailIncluded:\s*true/.test(slice)) {
-    fail(`lib/care-plans.ts: ${id} must set emailIncluded: true`)
-  }
-  if (!emailLabel || !emailLabel.includes(String(expected.mailboxes))) {
-    fail(`lib/care-plans.ts: ${id} emailLabel does not state the ${expected.mailboxes} mailbox allowance`)
-  }
-}
-
-const careCopyFailures = [
-  { label: 'an old care plan price', pattern: /R149|R199|R299|R349|R548|R649/ },
-  { label: 'an old care plan name', pattern: /\bBasic Care\b|\bBusiness Care\b/ },
-  { label: 'a "from" price on an individual plan', pattern: /(?:from|starting at)\s+R(?:229|499)\b/i },
-  { label: 'email described as a separate service', pattern: /email(?: hosting)? (?:is|as) (?:a )?separate/i },
-  { label: 'email described as excluded', pattern: /email[^.\n]{0,60}(?:not included|excluded)/i },
-]
-for (const file of sourceFiles) {
-  const contents = await read(file)
-  for (const { label, pattern } of careCopyFailures) {
-    if (pattern.test(contents)) fail(`${rel(file)} contains ${label} (${pattern})`)
-  }
-  for (const line of contents.split('\n')) {
-    if (!/unlimited (?:email|mailbox|mailboxes)/i.test(line)) continue
-    if (/not unlimited|not part of the service|include unlimited email accounts\?/i.test(line)) continue
-    fail(`${rel(file)} claims an unlimited email allowance: ${line.trim().slice(0, 120)}`)
-  }
-}
-
-// Components must read plan prices and mailbox counts from lib/care-plans.ts.
-const careComponents = await read(join(root, 'components/sections/care-plans.tsx'))
-if (/R(?:99|199|229|349|499|649)\b/.test(careComponents)) {
-  fail('components/sections/care-plans.tsx hard-codes a care plan price; read it from lib/care-plans.ts')
-}
-if (/up to \d+ business email/i.test(careComponents)) {
-  fail('components/sections/care-plans.tsx hard-codes a mailbox count; read emailLabel from lib/care-plans.ts')
-}
-if (/\d+ GB SSD/i.test(careComponents)) {
-  fail('components/sections/care-plans.tsx hard-codes a storage allowance; read storageGb from lib/care-plans.ts')
-}
-if (!/label: 'SSD storage'/.test(carePlansSource)) {
-  fail("lib/care-plans.ts: comparison rows must include 'SSD storage'")
-}
-
-const seoSource = await read(join(root, 'lib/seo.ts'))
-if (!/billingDuration:\s*'P1M'/.test(seoSource)) {
-  fail("lib/seo.ts: monthly care offers must declare billingDuration: 'P1M'")
-}
-if (!/carePlans\.map/.test(seoSource)) {
-  fail('lib/seo.ts: monthly care offers must be generated from carePlans')
-}
-
-const llmsTxt = await read(join(root, 'app/llms.txt/route.ts'))
-const llmsFull = await read(join(root, 'app/llms-full.txt/route.ts'))
-for (const [name, contents] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull]]) {
-  if (!/carePlans/.test(contents)) fail(`${name} must list the care plans from lib/care-plans.ts`)
-  if (!/emailShort|emailFeature|emailMailboxes/.test(contents)) {
-    fail(`${name} must state the business email mailbox allowance`)
-  }
-  if (!/website-care-management/.test(contents)) {
-    fail(`${name} must link to /website-care-management`)
-  }
-  if (!/required|every website/i.test(contents)) {
-    fail(`${name} must state that the monthly website plan is required`)
-  }
-}
-
-// 10b. Required monthly website plan model
-if (!/export const planRequired\s*=\s*true/.test(carePlansSource)) {
-  fail('lib/care-plans.ts: planRequired must be true')
-}
-if (!/carePlanAliases[\s\S]*?'essential-web-care':\s*'essential-website-care'/.test(carePlansSource)) {
-  fail("lib/care-plans.ts: carePlanAliases must map 'essential-web-care' to 'essential-website-care'")
-}
-if (!/priceLine[\s\S]{0,160}entryPlan\.priceLabel/.test(carePlansSource)) {
-  fail('lib/care-plans.ts: costModel.priceLine must derive the entry price from the first plan')
-}
-for (const id of Object.keys(expectedCarePlans)) {
-  const block = carePlansSource.split(`id: '${id}'`)[1]?.slice(0, 4000) ?? ''
-  if (!/required:\s*true/.test(block)) {
-    fail(`lib/care-plans.ts: ${id} must set required: true`)
-  }
-  if (!/whyItsRequired:/.test(block)) {
-    fail(`lib/care-plans.ts: ${id} must explain why the plan is required`)
-  }
-}
-
-const retiredPlanCopy = [
-  { label: 'the retired "Essential Web Care" name', pattern: /\bEssential Web Care\b/ },
-  { label: 'the retired billing line', pattern: /Billed monthly in advance\.?\s*Cancel per the terms/i },
-  { label: '"Pay once"', pattern: /\bPay once\b/i },
-  { label: '"No monthly fee"', pattern: /no monthly fee/i },
-]
-const optionalNearPlan =
-  /(?:monthly|care|website|management)[^.\n]{0,20}plan[^.\n]{0,60}\boptional\b|\boptional\b[^.\n]{0,60}(?:monthly|care|website|management)[^.\n]{0,20}plan/i
-const withoutPlan = /without a (?:monthly |care |website )?plan/i
-const legalContext = /handover|hand over|cancel|terminat|ownership|own the|keep the/i
-for (const file of sourceFiles) {
-  const contents = await read(file)
-  for (const { label, pattern } of retiredPlanCopy) {
-    if (pattern.test(contents)) fail(`${rel(file)} contains ${label} (${pattern})`)
-  }
-  for (const line of contents.split('\n')) {
-    if (optionalNearPlan.test(line)) {
-      fail(`${rel(file)} calls the monthly website plan optional: ${line.trim().slice(0, 120)}`)
-    }
-    if (withoutPlan.test(line) && !legalContext.test(line)) {
-      fail(`${rel(file)} implies a website can run without a plan: ${line.trim().slice(0, 120)}`)
-    }
-  }
-}
-for (const file of sourceFiles) {
-  const relPath = rel(file).replaceAll('\\', '/')
-  if (relPath === 'lib/care-plans.ts') continue
-  const contents = await read(file)
-  if (contents.includes('essential-web-care')) {
-    fail(`${relPath} uses the retired plan id outside the alias map`)
-  }
-}
-
-const pricingSource = await read(join(root, 'app/pricing/page.tsx'))
-const homepageSource = await read(join(root, 'app/page.tsx'))
-const promoSources = [
-  await read(join(root, 'components/promo/home-deal-strip.tsx')),
-  await read(join(root, 'components/promo/pricing-deal-section.tsx')),
-]
-if (!/\+ monthly website plan\b/.test(pricingSource)) {
-  fail('app/pricing/page.tsx: package prices must carry the monthly plan companion line')
-}
-if (/\+ monthly website plan from|monthly website plan from/.test(homepageSource)) {
-  fail('app/page.tsx: build prices must not repeat the plan price')
-}
-if (!/costModel\.priceLine/.test(seoSource)) {
-  fail('lib/seo.ts: development offers must state the required monthly plan from costModel')
-}
-for (const contents of promoSources) {
-  if (!/monthly website plan from/.test(contents)) {
-    fail('promo components: sale prices must carry the monthly plan companion line')
-  }
-}
-
-// 11. Retired deployment host: only the redirect rule, the checklist and this file may name it
+// 9. Retired deployment host: only the redirect rule, the checklist and this file may name it
 const retiredHost = 'web-in-jet.vercel.app'
 const retiredHostAllowed = new Set([
   'next.config.mjs',
@@ -462,7 +370,20 @@ if (!new RegExp(`type: 'host',\\s*value: '${retiredHost.replaceAll('.', '\\.')}'
   }
 }
 
-// 12. Icon files, declared sizes and the manifest must agree
+// 9b. Retired monthly plan page must permanently redirect to /pricing
+const careRedirect = nextConfig.match(
+  /source:\s*'\/website-care-management',\s*destination:\s*'([^']+)',\s*permanent:\s*(true|false)/,
+)
+if (!careRedirect) {
+  fail('next.config.mjs: missing a permanent redirect for /website-care-management')
+} else if (careRedirect[1] !== '/pricing' || careRedirect[2] !== 'true') {
+  fail('next.config.mjs: /website-care-management must redirect permanently to /pricing')
+}
+if (!/source:\s*'\/website-care-management\/:path\*',\s*destination:\s*'\/pricing',\s*permanent:\s*true/.test(nextConfig)) {
+  fail('next.config.mjs: /website-care-management/:path* must also redirect permanently to /pricing')
+}
+
+// 10. Icon files, declared sizes and the manifest must agree
 const pngDimensions = async (file) => {
   const buffer = await readFile(file)
   if (buffer.length < 24 || buffer.readUInt32BE(0) !== 0x89504e47) return null
@@ -548,7 +469,7 @@ if (!nextConfig.includes("source: '/:file(favicon") || !nextConfig.includes('sta
   fail('next.config.mjs: icon files need Cache-Control public, max-age=86400, stale-while-revalidate=604800')
 }
 
-// 13. Crawl rules: images may be indexed, and the noindex thank-you page must stay crawlable
+// 11. Crawl rules: images may be indexed, and the noindex thank-you page must stay crawlable
 const robotsSource = await read(join(root, 'app/robots.ts'))
 if (!robotsSource.includes("'Googlebot-Image'")) {
   fail('app/robots.ts: Googlebot-Image must be allowed')
@@ -560,7 +481,8 @@ if (!/sitemap:\s*`\$\{SITE_URL\}\/sitemap\.xml`/.test(robotsSource)) {
   fail('app/robots.ts: sitemap must be declared from SITE_URL')
 }
 
-// 14. Site identity: one WebSite entity with the studio name and alternates
+// 12. Site identity: one WebSite entity with the studio name and alternates
+const seoSource = await read(join(root, 'lib/seo.ts'))
 if (!constants.includes("'WEB-IN Digital Studio'")) {
   fail("lib/constants.ts: ALTERNATE_NAMES must include 'WEB-IN Digital Studio'")
 }
@@ -582,105 +504,7 @@ if (!seoSource.includes('${SITE_URL}/logo.png')) {
   fail('lib/seo.ts: the Organization logo must be the crawlable /logo.png')
 }
 
-// 15. Black Friday campaign: prices, scope and dormancy
-const promoConfigSource = await read(join(root, 'lib/promo-config.ts'))
-const promoSource = await read(join(root, 'lib/promo.ts'))
-const promoEndsAt = promoConfigSource.match(/endsAt:\s*'([^']+)'/)?.[1]
-const promoStartsAt = promoConfigSource.match(/startsAt:\s*(null|'([^']+)')/)
-const promoEnabled = /enabled:\s*true/.test(promoConfigSource)
-const endsAtMs = Date.parse(promoEndsAt ?? '')
-const startsAtMs = promoStartsAt?.[2] ? Date.parse(promoStartsAt[2]) : null
-const promoActive =
-  promoEnabled &&
-  Number.isFinite(endsAtMs) &&
-  Date.now() <= endsAtMs &&
-  (startsAtMs === null || Date.now() >= startsAtMs)
-
-const expectedPromoDeals = {
-  'starter-website': { price: 1999, isFrom: false },
-  'business-website': { price: 3499, isFrom: false },
-  'online-store': { price: 6399, isFrom: false },
-  'custom-web-application': { price: 9299, isFrom: true },
-}
-const dealMatches = [
-  ...promoSource.matchAll(/\{\s*slug:\s*'([^']+)',\s*price:\s*(\d+),\s*isFrom:\s*(true|false)\s*\}/g),
-]
-if (dealMatches.length !== Object.keys(expectedPromoDeals).length) {
-  fail(`lib/promo.ts: expected ${Object.keys(expectedPromoDeals).length} Black Friday deals, found ${dealMatches.length}`)
-}
-for (const [, slug, price, isFrom] of dealMatches) {
-  const expected = expectedPromoDeals[slug]
-  if (!expected) {
-    fail(`lib/promo.ts: '${slug}' is not eligible for the Black Friday offer`)
-    continue
-  }
-  if (Number(price) !== expected.price) {
-    fail(`lib/promo.ts: ${slug} offer price is R${price}, expected R${expected.price}`)
-  }
-  if ((isFrom === 'true') !== expected.isFrom) {
-    fail(`lib/promo.ts: ${slug} isFrom should be ${expected.isFrom}`)
-  }
-}
-if (promoSource.includes('website-redesign')) {
-  fail('lib/promo.ts: Website Redesign must be excluded from the Black Friday offer')
-}
-if (!/slotsTotal:\s*5\b/.test(promoConfigSource)) {
-  fail('lib/promo-config.ts: Black Friday must be limited to 5 projects')
-}
-if (!/startsAt:\s*null\b/.test(promoConfigSource)) {
-  fail('lib/promo-config.ts: the campaign must start immediately and carry no start date')
-}
-if (promoEndsAt !== '2026-12-05T23:59:59+02:00') {
-  fail(`lib/promo-config.ts: endsAt is ${promoEndsAt}, expected 2026-12-05T23:59:59+02:00`)
-}
-
-const salePricePattern = /\bR(?:1,999|3,499|6,399|9,299)\b/
-const promoContextFiles = (file) => {
-  const path = rel(file).replaceAll('\\', '/')
-  return (
-    path === 'lib/promo.ts' ||
-    path === 'lib/promo-config.ts' ||
-    path === 'app/globals.css' ||
-    path.startsWith('components/promo/') ||
-    path.startsWith('docs/') ||
-    path.startsWith('scripts/')
-  )
-}
-const stripComments = (contents) =>
-  contents.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
-
-// Sale prices are only allowed inside the promo module, its components or documentation.
-for (const file of repoFiles) {
-  if (promoContextFiles(file)) continue
-  const contents = stripComments(await read(file))
-  if (salePricePattern.test(contents)) {
-    fail(`${rel(file)} hard-codes a Black Friday price; read it from lib/promo.ts`)
-  }
-}
-
-// When the campaign is off, no Black Friday wording may remain in the output.
-if (!promoActive) {
-  for (const file of repoFiles) {
-    if (promoContextFiles(file)) continue
-    const contents = stripComments(await read(file))
-    if (/black[ -]friday/i.test(contents)) {
-      fail(`${rel(file)} mentions Black Friday while the campaign is inactive; remove it or disable it in lib/promo-config.ts`)
-    }
-  }
-}
-
-// Metadata must never carry promo wording, active or not.
-for (const file of sourceFiles) {
-  if (!rel(file).replaceAll('\\', '/').startsWith('app/')) continue
-  for (const line of (await read(file)).split('\n')) {
-    if (!/^\s*(?:title|description):/.test(line)) continue
-    if (/black[ -]friday/i.test(line) || salePricePattern.test(line)) {
-      fail(`${rel(file)} puts promo wording in metadata: ${line.trim().slice(0, 120)}`)
-    }
-  }
-}
-
-// 9. Optional live check
+// 13. Optional live check
 if (process.argv.includes('--live')) {
   const siteUrl = constants.match(/export const SITE_URL\s*=\s*'([^']+)'/)?.[1]
   const sitemapUrl = `${siteUrl}/sitemap.xml`

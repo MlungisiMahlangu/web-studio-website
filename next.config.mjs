@@ -90,6 +90,17 @@ const nextConfig = {
         destination: '/pricing#pricing-:slug',
         permanent: true,
       },
+      // Retired page: monthly website plans are no longer offered.
+      {
+        source: '/website-care-management',
+        destination: '/pricing',
+        permanent: true,
+      },
+      {
+        source: '/website-care-management/:path*',
+        destination: '/pricing',
+        permanent: true,
+      },
     ]
   },
 

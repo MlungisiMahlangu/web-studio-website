@@ -21,8 +21,6 @@ import {
   services,
   type FaqItem,
 } from './constants'
-import { carePlans, carePriceRange, costModel } from './care-plans'
-import { BLACK_FRIDAY, isBlackFridayActive, promoDeals } from './promo'
 import type { Metadata } from 'next'
 
 export const ORG_ID = `${SITE_URL}/#organization`
@@ -33,8 +31,6 @@ export const CATALOG_ID = `${SITE_URL}/#offer-catalog`
 
 export const serviceId = (slug: string) => `${SITE_URL}/#service-${slug}`
 export const offerId = (slug: string) => `${SITE_URL}/#offer-${slug}`
-export const careServiceId = (id: string) => `${SITE_URL}/#care-${id}`
-export const careOfferId = (id: string) => `${SITE_URL}/#care-offer-${id}`
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith('http')) return path
@@ -108,7 +104,7 @@ const offers = [
     '@type': 'Offer',
     '@id': offerId(service.slug),
     name: service.name,
-    description: `${service.summary} ${costModel.priceLine(service.priceLabel)}.`,
+    description: `${service.summary} ${service.priceLabel} once-off.`,
     price: service.priceValue,
     priceCurrency: 'ZAR',
     availability: 'https://schema.org/InStock',
@@ -141,26 +137,6 @@ const offers = [
       },
       itemOffered: { '@type': 'Service', name: addon.name },
     })),
-  ...carePlans.map((plan) => ({
-    '@type': 'Offer',
-    '@id': careOfferId(plan.id),
-    name: `${plan.name} (monthly website plan)`,
-    price: plan.priceMonthly,
-    priceCurrency: 'ZAR',
-    priceValidUntil: PRICE_VALID_UNTIL,
-    availability: 'https://schema.org/InStock',
-    url: `${SITE_URL}/pricing#${plan.id}`,
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: plan.priceMonthly,
-      priceCurrency: 'ZAR',
-      unitText: 'per month',
-      billingDuration: 'P1M',
-      unitCode: 'MON',
-      valueAddedTaxIncluded: false,
-    },
-    itemOffered: { '@id': careServiceId(plan.id) },
-  })),
 ]
 
 const serviceNodes = services.map((service) => ({
@@ -175,42 +151,7 @@ const serviceNodes = services.map((service) => ({
   offers: { '@id': offerId(service.slug) },
 }))
 
-const careServiceNodes = carePlans.map((plan) => ({
-  '@type': 'Service',
-  '@id': careServiceId(plan.id),
-  name: plan.name,
-  serviceType: 'Monthly website plan',
-  description: `${plan.description} ${plan.emailLabel}. Part of every website we build.`,
-  url: `${SITE_URL}/website-care-management#${plan.id}`,
-  provider: { '@id': ORG_ID },
-  areaServed,
-  offers: { '@id': careOfferId(plan.id) },
-}))
-
-function blackFridayOffers() {
-  return promoDeals.map((deal) => ({
-    '@type': 'Offer',
-    '@id': `${SITE_URL}/#promo-offer-${deal.slug}`,
-    name: `${deal.name} — ${BLACK_FRIDAY.shortLabel}`,
-    price: deal.price,
-    priceCurrency: 'ZAR',
-    availability: 'https://schema.org/InStock',
-    priceValidUntil: BLACK_FRIDAY.endDateIso,
-    url: `${SITE_URL}/pricing#${BLACK_FRIDAY.anchorId}`,
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      ...(deal.isFrom ? { minPrice: deal.price } : { price: deal.price }),
-      priceCurrency: 'ZAR',
-      valueAddedTaxIncluded: false,
-    },
-    itemOffered: { '@id': serviceId(deal.slug) },
-  }))
-}
-
 export function buildSiteGraph() {
-  // Regular offers stay the baseline; sale offers are added only while the campaign runs.
-  const catalogOffers = isBlackFridayActive() ? [...offers, ...blackFridayOffers()] : offers
-
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -262,7 +203,7 @@ export function buildSiteGraph() {
         description: STUDIO_DESCRIPTION,
         email: STUDIO_EMAIL,
         telephone: STUDIO_PHONE,
-        priceRange: `R2,500 - R10,000+ once-off; monthly website plans ${carePriceRange} per month`,
+        priceRange: 'R2,500 - R10,000+ once-off',
         currenciesAccepted: 'ZAR',
         paymentAccepted: 'Bank transfer, EFT',
         address: postalAddress,
@@ -286,11 +227,10 @@ export function buildSiteGraph() {
         '@id': CATALOG_ID,
         name: 'WEB-IN services and prices',
         url: `${SITE_URL}/pricing`,
-        numberOfItems: catalogOffers.length,
-        itemListElement: catalogOffers,
+        numberOfItems: offers.length,
+        itemListElement: offers,
       },
       ...serviceNodes,
-      ...careServiceNodes,
     ],
   }
 }
