@@ -1,15 +1,17 @@
 import type { Metadata } from 'next'
 import { LandingPage } from '@/components/sections/landing-page'
-import { carePlans, carePriceChoices } from '@/lib/care-plans'
 import { alternatesFor, openGraphFor, twitterFor } from '@/lib/seo'
 
+const costTitle = 'Website Cost South Africa'
+const costDescription =
+  'What a website costs in South Africa: once-off builds from R2,500, what each price includes and the factors that change the final cost.'
+
 export const metadata: Metadata = {
-  title: 'Website Cost South Africa',
-  description:
-    `What a website costs in South Africa: once-off builds from R2,500, plus the monthly website plan from ${carePlans[0].priceLabel}/month for hosting, email and support.`,
+  title: costTitle,
+  description: costDescription,
   alternates: alternatesFor('/website-cost-south-africa'),
-  openGraph: openGraphFor('/website-cost-south-africa', 'Website Cost South Africa', `What a website costs in South Africa: once-off builds from R2,500, plus the monthly website plan from ${carePlans[0].priceLabel}/month for hosting, email and support.`),
-  twitter: twitterFor('Website Cost South Africa', `Once-off builds from R2,500, plus the monthly website plan from ${carePlans[0].priceLabel}/month that keeps every site hosted, secure and supported.`),
+  openGraph: openGraphFor('/website-cost-south-africa', costTitle, costDescription),
+  twitter: twitterFor(costTitle, costDescription),
 }
 
 const faqs = [
@@ -24,12 +26,14 @@ const faqs = [
       'More pages, custom design work, ecommerce functionality, booking systems, integrations, copywriting and photography all add cost. Rushed timelines can too. The cheapest version of a project is the one with a clear scope and content ready before work starts.',
   },
   {
-    question: 'Are hosting and domain included?',
-    answer: `Hosting is included in the monthly website plan, which is part of every website we build. The plan includes managed hosting, business email within the allowance, updates and support. Domain registration and renewal are paid to the registrar and disclosed separately, and the domain is registered in your name.`,
+    question: 'How are hosting and the domain handled?',
+    answer:
+      'Hosting, domain and business email options are discussed and confirmed in your quote. Domain registration and renewal are paid to the registrar, and the domain is registered in your name.',
   },
   {
-    question: 'Do you charge monthly fees?',
-    answer: `Yes. The build fee is once-off, and every website runs on a monthly website plan: ${carePriceChoices} per month depending on the site. The plan covers hosting, security updates, backups where supported, business email within the allowance and support.`,
+    question: 'Are prices once-off?',
+    answer:
+      'Yes. The build is a once-off fee quoted in rand with a defined scope. Third-party costs such as domain registration, hosting or paid plugins are confirmed separately in your quote.',
   },
   {
     question: 'Why do quotes for the same website vary so much?',
@@ -47,7 +51,6 @@ export default function WebsiteCostSouthAfricaPage() {
   return (
     <LandingPage
       path="/website-cost-south-africa"
-      promoCallout
       eyebrow="Website costs in South Africa"
       title="What a website actually costs, without the guesswork."
       accent="actually costs"
@@ -61,7 +64,7 @@ export default function WebsiteCostSouthAfricaPage() {
         paragraphs: [
           'A website is not one product. A four-page site for a consultant and an online store with hundreds of products are both websites, but they require very different amounts of design, development and testing. That is why quotes vary so widely.',
           'Our once-off starting prices are public. A Starter Website is R2,500, a Business Website starts at R4,000, an Online Store starts at R7,000 and a Custom Web Application starts at R10,000. A Website Redesign starts at R2,500. Those figures cover the scope described on the pricing page.',
-          `Every build also runs on a monthly website plan from ${carePlans[0].priceLabel}/month, which covers hosting, security, email and support. The build fee and the plan fee are quoted together from the start.`,
+          'Every project is quoted once-off in rand with a defined scope. Hosting, domain and business email options are discussed and confirmed in your quote.',
           'If your project needs more than that scope, we quote the difference before work starts. You should never receive an invoice for work you did not agree to.',
         ],
         points: [
@@ -111,7 +114,7 @@ export default function WebsiteCostSouthAfricaPage() {
           paragraphs: [
             'Even the Starter Website includes responsive design, a clear page structure, a tested contact form and the search basics. Those are not upgrades. They are what makes a website usable.',
             'Higher packages add pages, more detailed design, service pages, Google Maps, testimonials, analytics and ecommerce or application functionality. The pricing page lists the inclusions for each service so you can compare them directly.',
-            'We separate the build from external costs. Domain registration and renewal, payment gateway fees and third-party subscriptions are not part of the design price. The monthly website plan covers managed hosting and business email within its allowance, and you keep ownership of your domain and content.',
+            'We separate the build from external costs. Domain registration and renewal, hosting, payment gateway fees and third-party subscriptions are not part of the design price and are confirmed in your quote. You keep ownership of your domain and content.',
           ],
           points: [
             'Responsive design included at every level',
@@ -126,9 +129,8 @@ export default function WebsiteCostSouthAfricaPage() {
           heading: 'What you pay after launch.',
           alt: false,
           paragraphs: [
-            'A website needs a domain and hosting every month. The domain is an annual cost paid to the registrar. Hosting is managed by WEB-IN inside your monthly website plan, so you do not buy or manage it separately. Paid plugins and subscriptions are separate too.',
-            `Every website runs on a monthly plan: ${carePlans[0].name} is ${carePlans[0].priceLabel} per month, ${carePlans[1].name} is ${carePlans[1].priceLabel} per month and ${carePlans[2].name} is ${carePlans[2].priceLabel} per month. Each includes hosting, business email within its mailbox allowance, security checks, backups where supported, small content updates and support.`,
-            'The plan covers running the site, not new development. New pages, features and redesigns are quoted separately when you need them.',
+            'A website needs a domain, hosting and ongoing care. The domain is an annual cost paid to the registrar. Hosting options, business email and any ongoing help are discussed and confirmed in your quote, so you know what you are paying for before work starts.',
+            'Paid plugins and subscriptions are separate too. New pages, features and redesigns are quoted separately when you need them.',
           ],
         },
         {
@@ -144,7 +146,7 @@ export default function WebsiteCostSouthAfricaPage() {
             'Prioritise content, speed and contact paths',
             'Reduce pages before reducing quality',
             'Ask for inclusions and exclusions in writing',
-            `Budget for the monthly website plan from ${carePlans[0].priceLabel}/month`,
+            'Budget for hosting and domain renewal separately',
             'Plan for the domain as a separate annual cost',
           ],
         },

@@ -1,9 +1,8 @@
 import { Plus } from 'lucide-react'
 import { keyFaqs } from '@/lib/constants'
-import { withBlackFridayFaq } from '@/lib/promo'
 
 export function PricingFaq() {
-  const faqs = withBlackFridayFaq(keyFaqs)
+  const faqs = keyFaqs
   return (
     <div className="space-y-3">
       {faqs.map((faq) => (

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { LandingPage } from '@/components/sections/landing-page'
-import { carePlans, carePriceChoices } from '@/lib/care-plans'
 import { alternatesFor, openGraphFor, twitterFor } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -26,12 +25,12 @@ const faqs = [
   {
     question: 'Are there hidden costs?',
     answer:
-      'No hidden costs in our quotes. Every website runs on a monthly website plan, which covers managed hosting, security and business email within its allowance. Domain registration and renewal, payment gateway fees and third-party services such as plugins are billed at cost or paid directly by you. Anything outside the agreed scope is quoted before it starts.',
+      'No hidden costs in our quotes. Domain registration and renewal, hosting, payment gateway fees and third-party services such as plugins are confirmed separately in your quote or paid directly by you. Anything outside the agreed scope is quoted before it starts.',
   },
   {
     question: 'Can I pay in instalments?',
     answer:
-      'The build is split into a 50% deposit to start and the balance before launch. That spreads the build cost across the project. The monthly website plan is a separate monthly fee, billed in advance from launch.',
+      'The build is split into a 50% deposit to start and the balance before launch. That spreads the build cost across the project.',
   },
   {
     question: 'Is a cheaper website bad for my business?',
@@ -56,14 +55,13 @@ export default function AffordableWebsiteDesignPage() {
         heading: 'Affordable means clear scope, not missing pieces.',
         paragraphs: [
           'When a website quote looks unusually low, something has usually been left out. It might be mobile design, proper page structure, a working contact form or the support needed after launch. The low number is real, but the finished website is not.',
-          `Our once-off build pricing starts at R2,500 for a Starter Website and R4,000 for a Business Website. Every build also runs on a monthly website plan from ${carePlans[0].priceLabel}/month. The build figures include the parts that make a website usable: responsive layouts, clear navigation, a tested enquiry form and search-friendly page structure.`,
+          'Our once-off build pricing starts at R2,500 for a Starter Website and R4,000 for a Business Website. The build figures include the parts that make a website usable: responsive layouts, clear navigation, a tested enquiry form and search-friendly page structure.',
           'The scope is deliberately defined. If your project needs more pages, booking functionality or a store, we quote that work rather than hiding it in a vague hourly estimate. You should know what you are paying for before you commit.',
         ],
         points: [
           'Starter Website: R2,500 once-off',
           'Business Website: from R4,000 once-off',
           'Website Redesign: from R2,500 once-off',
-          `Monthly website plan from ${carePlans[0].priceLabel}/month, required`,
           '50% deposit, balance before launch',
         ],
       }}
@@ -106,7 +104,7 @@ export default function AffordableWebsiteDesignPage() {
           paragraphs: [
             'The biggest cost in any website is time. We keep prices down by working with a defined scope, reusing a proven technical foundation and asking for content in a structured way. That reduces back-and-forth without cutting the parts you will notice later.',
             'A Starter Website intentionally covers fewer pages. If four pages are enough to explain what you do and how to contact you, there is no reason to pay for twelve. The site can grow later when the business needs it.',
-            'We also avoid unnecessary subscriptions and plugins. Every tool added to a website has a cost, sometimes monthly. If a feature is not earning its place, it does not go in.',
+            'We also avoid unnecessary subscriptions and plugins. Every tool added to a website has a cost, sometimes recurring. If a feature is not earning its place, it does not go in.',
           ],
           points: [
             'Defined page count instead of open-ended scope',
@@ -120,7 +118,7 @@ export default function AffordableWebsiteDesignPage() {
           heading: 'What cheap websites usually cost later.',
           alt: false,
           paragraphs: [
-            'A website that is hard to update becomes a monthly expense in time. A site that is slow loses enquiries quietly, and nobody sees the lost revenue in a report. A design that breaks on a phone turns away the majority of visitors before they read the first sentence.',
+            'A website that is hard to update becomes an ongoing expense in time. A site that is slow loses enquiries quietly, and nobody sees the lost revenue in a report. A design that breaks on a phone turns away the majority of visitors before they read the first sentence.',
             'Redesigning a site that was built badly often costs more than building it properly the first time. That is the false economy we try to help businesses avoid.',
             'The right question is not only what the website costs today. It is what the website needs to do, and whether the price includes the things that make that possible.',
           ],
@@ -132,7 +130,7 @@ export default function AffordableWebsiteDesignPage() {
           paragraphs: [
             'Projects start with a 50% deposit and the balance is due before launch. That is the whole payment structure for the project, unless the scope changes and you approve the change.',
             'Once the project is paid in full you own the website and its content. Domain registration, third-party software and subscriptions remain subject to their own terms, and we can register a domain in your name as an add-on.',
-            `Every website we build runs on one of the monthly website plans: ${carePriceChoices} per month depending on the site. Each includes business email within its mailbox allowance, plus hosting, updates, checks and support. The once-off build fee and the monthly plan are quoted together from the start.`,
+            'Hosting, domain and business email options are discussed and confirmed in your quote before work starts.',
           ],
         },
       ]}

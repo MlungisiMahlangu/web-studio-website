@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { LandingPage } from '@/components/sections/landing-page'
-import { carePriceChoices } from '@/lib/care-plans'
 import { alternatesFor, openGraphFor, twitterFor } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -121,7 +120,7 @@ export default function WebsiteDesignJohannesburgPage() {
           paragraphs: [
             'We start with a conversation about your business, your customers and what the site needs to achieve. From there we agree on scope, pages and a fixed starting price. A 50% deposit books the project; the balance is due before launch.',
             'You supply the text and images unless you add content help. We give you a clear content checklist so you know what is needed and in what format. Design comes next, followed by development, testing and launch.',
-            `After launch, the site runs on its monthly website plan. Plans are ${carePriceChoices} per month depending on the site, covering hosting, ongoing updates, security checks, small changes and business email within the plan’s mailbox allowance. The plan is quoted with the build, so the full cost is clear before work starts.`,
+            'After launch, we hand over the site and walk you through what you need to know. If you would like help managing the website after launch, get in touch and we will discuss what you need.',
           ],
         },
         {

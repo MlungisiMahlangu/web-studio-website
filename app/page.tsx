@@ -8,7 +8,6 @@ import {
   Layers3,
   Code2,
   Paintbrush,
-  LifeBuoy,
 } from 'lucide-react'
 import {
   services,
@@ -18,7 +17,6 @@ import {
   homepageFaqs,
   STUDIO_WHATSAPP,
 } from '@/lib/constants'
-import { carePlans } from '@/lib/care-plans'
 import { alternatesFor, faqSchema, webPageSchema, openGraphFor, twitterFor } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Container } from '@/components/ui/container'
@@ -26,20 +24,21 @@ import { Section } from '@/components/ui/section'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal, RevealStagger } from '@/components/ui/reveal'
 import { HomePageFAQ } from '@/components/sections/homepage-faq'
-import { HomeDealStrip } from '@/components/promo/home-deal-strip'
-import { isBlackFridayActive } from '@/lib/promo'
 
 export const revalidate = 3600
 
 const homepageProjects = portfolioProjects.slice(0, 2)
 
+const homepageTitle = 'Website Design & Development Johannesburg'
+const homepageDescription =
+  'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500.'
+
 export const metadata = {
-  title: 'Website Design & Development Johannesburg',
-  description:
-    'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500, plus a monthly plan that keeps it running.',
+  title: homepageTitle,
+  description: homepageDescription,
   alternates: alternatesFor('/'),
-  openGraph: openGraphFor('/', 'Website Design & Development Johannesburg', 'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500, plus a monthly plan that keeps it running.'),
-  twitter: twitterFor('Website Design & Development Johannesburg', 'WEB-IN builds fast, mobile-first business websites, online stores and web apps in Johannesburg. Once-off builds from R2,500, plus a monthly plan that keeps it running.'),
+  openGraph: openGraphFor('/', homepageTitle, homepageDescription),
+  twitter: twitterFor(homepageTitle, homepageDescription),
 }
 
 const jsonLd = [
@@ -168,17 +167,15 @@ export default function HomePage() {
                 WEB-IN is a small independent website design and development studio
                 based in Johannesburg, South Africa, working remotely with businesses
                 across the country. We build business websites, online stores and
-                custom web applications, then run them on a monthly website plan, and
-                you deal directly with the person building your site. Websites start at
-                R2,500, every project is quoted in rand with a defined scope before work
-                begins, and the full price list is published at web-in.co.za/pricing.
+                custom web applications, and you work directly with the person
+                building your site. Websites start at R2,500, every project is quoted
+                in rand with a defined scope before work begins, and the full price
+                list is published at web-in.co.za/pricing.
               </p>
             </div>
           </Reveal>
         </Container>
       </Section>
-
-      {isBlackFridayActive() && <HomeDealStrip />}
 
       {/* ─── SERVICES ─── */}
       <Section alt>
@@ -187,13 +184,12 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="OUR SERVICES"
               title="Digital solutions for every business."
-              description="From starter websites and online stores to custom web applications, plus the monthly website plan that runs every site we build."
+              description="From starter websites and online stores to custom web applications."
             />
           </Reveal>
 
           <RevealStagger stagger={80} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-            {[
-              ...services.map((service) => {
+            {services.map((service) => {
               const Icon = serviceIcons[service.name] || Globe2
               return (
                 <article
@@ -229,40 +225,7 @@ export default function HomePage() {
                   </Link>
                 </article>
               )
-            }),
-            <article key="care-management" className="group rounded-2xl bg-white border border-line p-6 shadow-card transition-all duration-300 hover:shadow-lg hover:border-brand/20 hover:-translate-y-0.5">
-              <div className="w-10 h-10 rounded-xl bg-blue-tint flex items-center justify-center mb-4">
-                <LifeBuoy size={20} className="text-brand" />
-              </div>
-              <h3 className="text-base font-bold text-navy mb-1">Monthly Website Plans</h3>
-              <p className="text-sm text-body leading-relaxed mb-3">
-                The cost of running your website: hosting, security, email and
-                support, every month.
-              </p>
-              <p className="text-sm font-semibold text-navy mb-4">
-                {carePlans[0].priceLabel}–{carePlans[carePlans.length - 1].priceLabel}
-                <span className="ml-2 text-xs font-medium text-muted">/month</span>
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-navy">
-                  Runs every website we build
-                </span>
-                <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-navy">
-                  Business email included
-                </span>
-                <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-navy">
-                  Hosting managed by WEB-IN
-                </span>
-              </div>
-              <Link
-                href="/website-care-management"
-                className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-hover transition-colors"
-              >
-                View monthly plans
-                <ArrowUpRight size={14} />
-              </Link>
-            </article>,
-            ]}
+            })}
           </RevealStagger>
         </Container>
       </Section>
@@ -374,7 +337,7 @@ export default function HomePage() {
                 },
                 {
                   title: 'Ongoing support',
-                  text: 'We do not disappear after launch. Every site runs on a monthly website plan that keeps it hosted, updated and supported, with business email included.',
+                  text: 'We do not disappear after launch. Need help managing your website after launch? Get in touch and we will discuss what you need.',
                 },
               ].map(({ title, text }) => (
                 <div
@@ -425,7 +388,7 @@ export default function HomePage() {
                   ['02', 'Design', 'We shape the structure, content and look around the agreed direction.'],
                   ['03', 'Develop', 'We build, test and refine the website against the approved scope.'],
                   ['04', 'Launch', 'We complete final checks, connect the domain and take the site live.'],
-                  ['05', 'Manage', 'From launch, your monthly website plan keeps hosting, security, updates and email running.'],
+                  ['05', 'Handover', 'We launch the site, hand over access and walk you through what you need to know.'],
                   ['06', 'Grow', 'New pages, features and improvements are scoped as the business needs them.'],
                 ].map(([num, title, desc]) => (
                   <div key={num} className="relative flex gap-5 sm:gap-6">

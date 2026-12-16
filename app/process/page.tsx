@@ -17,10 +17,13 @@ import { alternatesFor, webPageSchema, openGraphFor, twitterFor } from '@/lib/se
 import { JsonLd } from '@/components/seo/json-ld'
 import type { Metadata } from 'next'
 
+const processDescription =
+  'How a WEB-IN website gets built: a seven-phase process from first conversation through design, development, launch and future improvements.'
+
 export const metadata: Metadata = {
   title: 'Website Design Process',
   description:
-    'How a WEB-IN website gets built: a seven-phase process from first conversation through design, development, launch and the monthly website plan that runs it.',
+    processDescription,
   keywords: [
     'web development process',
     'website design workflow',
@@ -28,11 +31,11 @@ export const metadata: Metadata = {
     'web project process',
     'website development steps',
     'web design timeline',
-    'website care and maintenance',
+    'website maintenance',
   ],
   alternates: alternatesFor('/process'),
-  openGraph: openGraphFor('/process', 'Website Design Process', 'How a WEB-IN website gets built: a seven-phase process from first conversation through design, development, launch and the monthly website plan that runs it.'),
-  twitter: twitterFor('Website Design Process', 'How a WEB-IN website gets built: a seven-phase process from design and development to launch and the monthly website plan that runs it.'),
+  openGraph: openGraphFor('/process', 'Website Design Process', processDescription),
+  twitter: twitterFor('Website Design Process', processDescription),
 }
 
 export default function ProcessPage() {
@@ -40,7 +43,7 @@ export default function ProcessPage() {
     path: '/process',
     name: 'The WEB-IN website process',
     description:
-      'How a WEB-IN website is built: discover, define, design and develop, review and test, launch, manage and improve, with a defined scope and feedback at each stage.',
+      'How a WEB-IN website is built: discover, define, design and develop, review and test, launch and handover, with a defined scope and feedback at each stage.',
   })
 
   return (
@@ -245,7 +248,7 @@ export default function ProcessPage() {
             <SectionHeading
               eyebrow="After launch"
               title="Launch isn't necessarily the end."
-              description="Once your website is live, the monthly website plan keeps it hosted, secure and supported. New work is quoted separately."
+              description="Once your website is live, we hand over the site, walk you through what you need to know and stay reachable for questions. New work is quoted separately."
               className="mb-10"
             />
           </Reveal>
@@ -264,17 +267,11 @@ export default function ProcessPage() {
 
           <Reveal>
             <p className="text-sm text-body mb-4">
-              Every website we build runs on one of the monthly website plans. The plan covers
-              hosting, security, updates and support, and major new work is quoted separately.
+              If you would like help managing your website after launch, get in touch
+              and we will discuss what you need. New pages and features are quoted
+              separately.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link
-                href="/website-care-management"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-brand transition-colors duration-300"
-              >
-                See the monthly plans
-                <ArrowUpRight size={16} />
-              </Link>
               <Link
                 href="/pricing"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-brand transition-colors duration-300"

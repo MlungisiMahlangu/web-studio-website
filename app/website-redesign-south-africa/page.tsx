@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { LandingPage } from '@/components/sections/landing-page'
-import { carePriceChoices } from '@/lib/care-plans'
 import { alternatesFor, openGraphFor, twitterFor } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -130,8 +129,8 @@ export default function WebsiteRedesignSouthAfricaPage() {
           heading: 'A redesign is the start of a healthier site.',
           alt: true,
           paragraphs: [
-            `Once the new site is live, it runs on one of the monthly website plans: ${carePriceChoices} per month depending on the site. Each covers hosting, updates, checks, backups where supported, small changes and business email within the allowance.`,
-            'You own the new website once the project is paid in full, including the code and content. The domain stays in your name, and the monthly plan covers the site’s ongoing operation.',
+            'Once the new site is live, hosting, domain and business email options are discussed and confirmed in your quote. If you would like help managing the site after launch, get in touch and we will discuss what you need.',
+            'You own the new website once the project is paid in full, including the code and content. The domain stays in your name.',
             'If the redesign uncovers a bigger need, such as a store or a booking system, we scope that separately rather than quietly expanding the original project.',
           ],
         },

@@ -1,5 +1,3 @@
-import { carePlans, carePriceChoices } from './care-plans'
-
 export interface BlogArticle {
   slug: string
   title: string
@@ -120,6 +118,7 @@ If you are ready to discuss your project and get a tailored quote, reach out to 
     title: 'How long does it take to build a website?',
     description: 'A realistic timeline for building a website in South Africa. From initial consultation to launch day, understand each phase and what affects the timeline.',
     publishedAt: '2026-10-09',
+    updatedAt: '2026-12-17',
     readingTime: '7 min read',
     content: `
 ## Understanding website development timelines
@@ -194,7 +193,7 @@ Each phase of the project exists for a reason. Skipping steps or rushing through
 
 ## What happens after launch?
 
-Once your website is live, the build includes a defined support period for bugs and minor adjustments. After that, the site runs on a monthly website plan that covers hosting, security updates, backups, business email and technical support.
+Once your website is live, we hand over access and walk you through what you need to know. If you would like help managing the website after launch, get in touch and we will discuss what you need.
 
 ## Next steps
 
@@ -206,7 +205,7 @@ If you have a project in mind and want to understand the timeline, reach out to 
     title: 'Do I need a website or is a Facebook page enough?',
     description: 'Should your business have a website, or is a Facebook page sufficient? We compare the benefits and limitations of each option for South African businesses.',
     publishedAt: '2026-10-09',
-    updatedAt: '2026-10-10',
+    updatedAt: '2026-12-17',
     readingTime: '9 min read',
     content: `
 > **Pricing note:** The figures below are estimates as of October 2026 and may change. For current pricing, see our [pricing page](/pricing).
@@ -222,7 +221,7 @@ Facebook pages are popular for good reasons. They are free to set up, easy to us
 **Advantages of Facebook pages:**
 - Free to create and maintain
 - Built-in audience of Facebook users
-- Easy to post updates, photos, and promotions
+- Easy to post updates, photos, and short news items
 - Customers can message you directly
 - Reviews and ratings build social proof
 - Good for local businesses with a strong community presence
@@ -231,7 +230,7 @@ Facebook pages are popular for good reasons. They are free to set up, easy to us
 - You do not own the platform (Facebook can change rules, algorithms, or shut down your page)
 - Limited customization and branding
 - Harder to stand out among competitors and noise
-- Not ideal for complex information or detailed service descriptions
+- Not suited to complex information or detailed service descriptions
 - SEO benefits are limited (Facebook pages do not rank well in Google search)
 - Difficult to integrate with other business systems
 - Algorithm changes can reduce your visibility overnight
@@ -288,7 +287,7 @@ For most established businesses, a website is essential. You need a website if:
 
 ## The cost comparison
 
-Let us put the costs in perspective. A basic Facebook page is free, but a professional website starts at R2,500. Spread over a year, that is roughly R208 per month for an online presence that works for you 24/7 — and the price only rises with scope, not with time.
+Let us put the costs in perspective. A basic Facebook page is free, but a professional website starts at R2,500 once-off. Spread over a year, that is roughly R208 a month for an online presence that works for you 24/7 — and the price only rises with scope, not with time.
 
 Compare that to the cost of traditional advertising: a single newspaper ad can cost R2,000-R5,000 and reaches people once. A website reaches people continuously, builds credibility, and generates leads for years.
 
@@ -316,6 +315,7 @@ If you are ready to discuss building a website for your business, reach out to u
     title: 'How to choose a web developer in South Africa',
     description: 'A practical guide to choosing a web developer in South Africa: the questions to ask, the red flags to watch for and how to compare quotes fairly.',
     publishedAt: '2026-10-15',
+    updatedAt: '2026-12-17',
     readingTime: '8 min read',
     content: `
 > Looking for current pricing while you compare options? Our [pricing page](/pricing) lists every package and what it includes.
@@ -352,9 +352,9 @@ Pay attention to the boring pages too. An about page and a contact page reveal m
 
 Websites are not static. Software needs updates, forms need testing, content changes and security patches are part of ownership. Ask how updates will be handled and what happens if you want to change a sentence six months after launch.
 
-There are two reasonable answers. Either the site is built so you can update it yourself, or there is a maintenance arrangement with a clear monthly cost. What you want to avoid is a site that can only be changed by one person who is difficult to reach.
+There are two reasonable answers. Either the site is built so you can update it yourself, or there is a maintenance arrangement with a clear ongoing cost. What you want to avoid is a site that can only be changed by one person who is difficult to reach.
 
-Our monthly website plans are ${carePriceChoices} per month depending on the site. Each includes business email on your own domain within the plan's mailbox allowance, plus hosting, updates, checks and support. Every website we build runs on one of these plans, so the cost is part of the project from the start.
+Ask what ongoing support costs and what is billed separately. A good answer separates the once-off build fee from hosting, domain renewal, business email and any ongoing help, so you can see the full cost before you commit. If the developer cannot explain those costs in writing, keep asking.
 
 ## Ask about ownership and access
 
@@ -696,11 +696,12 @@ The point of the process above is not to make the project longer. It is to make 
   {
     slug: 'what-does-website-maintenance-include',
     title: 'What does website maintenance actually include?',
-    description: 'A plain explanation of website maintenance: what is checked, what is not included and why every site we build runs on a monthly website plan.',
+    description: 'A plain explanation of website maintenance: what is checked, what is not included and what to ask before agreeing to any ongoing help.',
     publishedAt: '2026-11-03',
+    updatedAt: '2026-12-17',
     readingTime: '7 min read',
     content: `
-> Our monthly website plans are listed on the [pricing page](/pricing), along with every other service.
+> Maintenance keeps a website working after launch. If you would like help managing your website, [get in touch](/contact) and we will discuss it.
 
 ## Maintenance is not one thing
 
@@ -713,7 +714,7 @@ It helps to separate maintenance into four jobs:
 - Making small content changes.
 - Improving the site over time.
 
-A monthly website plan covers the first three. The fourth is usually a project.
+The first three are routine upkeep. The fourth is project work, and should be scoped and quoted on its own.
 
 ## Keeping the site running and secure
 
@@ -727,9 +728,9 @@ This is unglamorous work. Its value shows up in the absence of incidents.
 
 Something will eventually break. An email provider changes a setting, a payment gateway updates its API, a hosting certificate expires or a plugin conflict takes down a page.
 
-Your monthly website plan defines how quickly these problems are addressed and what counts as a fix versus new work. A broken form on a page that already existed is a fix. A new booking feature is not.
+Whoever maintains the site should define how quickly problems are addressed and what counts as a fix versus new work. A broken form on a page that already existed is a fix. A new booking feature is not.
 
-Response times matter more than promises of "24/7 support". Ask what happens on a normal business day and what happens outside business hours. Be sceptical of unlimited support at a very low monthly price; someone has to pay for the time.
+Response times matter more than promises of "24/7 support". Ask what happens on a normal business day and what happens outside business hours. Be sceptical of unlimited support at a very low price; someone has to pay for the time.
 
 ## Making small content changes
 
@@ -737,21 +738,19 @@ Most businesses need occasional small changes: a new phone number, a price updat
 
 These are small individually. Together they are the reason a website stays accurate. A site that is never updated slowly becomes misleading.
 
-Every website we build runs on one of these plans, and each includes a set amount of update work each month. At WEB-IN, ${carePlans[0].name} is ${carePlans[0].priceLabel} per month and covers uptime and security checks, small content updates, minor bug fixes and business email within the plan's mailbox allowance. ${carePlans[1].name} is ${carePlans[1].priceLabel} per month and adds more update time plus monthly performance and backup checks. ${carePlans[2].name} is ${carePlans[2].priceLabel} per month for stores and custom applications, with a larger mailbox allowance.
+If you intend to handle these changes yourself, ask for an editor-friendly setup and a handover walkthrough at launch. If you would rather not touch the site, agree in writing what small updates are included and how extra work is billed.
 
-## Business email is part of the plan
+## What about business email?
 
-A website and business email are separate technical systems, but they belong to the same identity. Customers see one domain: yourwebsite.co.za. If the website is managed but the email is left to chance, the domain ends up split between two providers and nobody owns the whole picture.
+A website and business email are separate technical systems, but they belong to the same identity. Customers see one domain: yourwebsite.co.za. Whoever handles your setup should make sure the website and email point at the same place.
 
-That is why the monthly website plans include business email on your own domain within a mailbox allowance. Setup covers creating the mailboxes, configuring MX, SPF, DKIM and DMARC records and basic troubleshooting. It does not promise inbox placement, because deliverability depends on the receiving mail systems.
-
-Two boundaries are worth stating clearly. Mailbox allowances are not unlimited; extra mailboxes or storage are quoted separately. And provider sending limits apply, which rules out bulk marketing blasts from the mailboxes we manage.
+Email setup usually covers creating the mailboxes, configuring MX, SPF, DKIM and DMARC records and basic troubleshooting. It does not promise inbox placement, because deliverability depends on the receiving mail systems. Provider sending limits also apply, which rules out bulk marketing blasts from a normal business mailbox.
 
 ## What is usually not included
 
-A monthly website plan is not a retainer for unlimited development. New pages, new features, redesigns, stores and custom applications are projects and should be quoted separately.
+Routine maintenance is not a retainer for unlimited development. New pages, new features, redesigns, stores and custom applications are projects and should be quoted separately.
 
-Other things that may sit outside a plan:
+Other things that often sit outside routine maintenance:
 
 - Copywriting and photography.
 - Paid software, plugins or subscriptions.
@@ -759,31 +758,29 @@ Other things that may sit outside a plan:
 - Major content migrations.
 - SEO campaigns and ongoing content marketing.
 
-The plan should say this clearly. Ambiguity is how a helpful monthly fee turns into a disagreement.
+Whoever you work with should say this clearly in writing. Ambiguity is how a helpful arrangement turns into a disagreement.
 
-## Why every website we build runs on a plan
+## Why websites need ongoing care
 
 A website is not a one-off purchase. The build is a project; running the site is ongoing work. Hosting has to be paid for, certificates and software need updating, forms need testing, backups need checking and email needs a provider. None of that stops after launch.
 
-That is why every website we build runs on one of our monthly website plans. It is part of the project from the start, not an afterthought. The plan keeps hosting, security, backups, business email and support in one place, with one point of contact when something goes wrong.
+That does not mean you need a subscription to keep a website online. It means someone has to be responsible for these tasks, whether that is you, your developer or your hosting provider. Decide who does what before launch, not after something breaks.
 
-The plan is not a retainer for unlimited work. It covers the defined services and allowances for the plan you choose. New pages, features and redesigns are quoted separately.
+## What you should still control
 
-## What you still control
+Maintenance does not take ownership away from you. You own your domain, your content and your brand. The domain stays registered in your name.
 
-The plan does not take ownership away from you. You own your domain, your content and your brand. The domain stays registered in your name, and we manage its configuration and renewal process on your behalf.
+You should also keep access to what matters: your domain account, your email mailboxes and your website content. If the working relationship ends, agree a handover of files, DNS and mailboxes so the site can continue elsewhere.
 
-You also keep access to what matters: your domain account, your email mailboxes and your website content. If the working relationship ends, we agree a handover of files, DNS and mailboxes so the site can continue elsewhere.
+## Questions to ask before agreeing to anything
 
-## Questions to ask before signing up
-
-- What exactly is covered each month?
+- What exactly is covered, and how often?
 - What is the response time, and during which hours?
-- How many hours of content updates are included?
-- What happens if I need more than that?
-- Are backups included, and where are they stored?
+- What counts as a small change versus a new project?
+- How are extra changes billed?
+- Are backups taken, and where are they stored?
 - Are software and hosting costs included or separate?
-- How do I cancel, and what happens to the site if I do?
+- What happens to the site if the arrangement ends?
 
 A good provider will answer these without irritation. The answers should be in writing.
 
@@ -792,6 +789,10 @@ A good provider will answer these without irritation. The answers should be in w
 A website that is checked regularly tends to fail less dramatically. Updates get applied before they become urgent, small content errors get fixed before they confuse customers and backups exist before they are needed.
 
 That is the real argument for maintenance. It is not about keeping a developer on retainer. It is about preventing the small, boring problems that become expensive ones.
+
+---
+
+Need help managing your website? Get in touch and we'll discuss it.
     `,
   },
   {
@@ -799,6 +800,7 @@ That is the real argument for maintenance. It is not about keeping a developer o
     title: 'SEO basics for small South African businesses',
     description: 'The practical SEO foundations a small South African business can control: Google Business Profile, page titles, local content, speed and honest measurement.',
     publishedAt: '2026-11-07',
+    updatedAt: '2026-12-17',
     readingTime: '9 min read',
     content: `
 > Need the technical foundations built into your site? Our [web development service](/web-development-south-africa) covers structure, speed and search basics.
@@ -890,7 +892,7 @@ Do not buy reviews or write them yourself. Fake reviews violate platform rules a
 
 ## Measure what changes
 
-Set up a basic analytics tool and check it monthly. Useful numbers include:
+Set up a basic analytics tool and check it regularly. Useful numbers include:
 
 - How many people visit.
 - Which pages they land on.
@@ -924,7 +926,7 @@ Shortcuts tend to work briefly and then cause problems that are harder to undo t
 4. Compress images and check page speed.
 5. Create one useful page per significant service.
 6. Ask recent customers for honest reviews.
-7. Set up analytics and check it monthly.
+7. Set up analytics and check it regularly.
 
 That list is not everything in SEO. It is the part most small businesses can act on immediately, and it is usually where the biggest gains are.
     `,

@@ -5,23 +5,25 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/ui/page-hero'
 import type { Metadata } from 'next'
 
+const faqTitle = 'Website Design FAQ'
+const faqDescription =
+  'Answers about website costs, timelines, ownership, payments and business email at WEB-IN. Once-off builds from R2,500, business sites from R4,000.'
+
 export const metadata: Metadata = {
-  title: 'Website Design FAQ',
-  description:
-    'Answers about website costs, timelines, ownership, payments, business email and monthly website plans at WEB-IN. Once-off builds from R2,500.',
+  title: faqTitle,
+  description: faqDescription,
   keywords: [
     'web development faq',
     'website design questions',
     'web development pricing faq',
     'website ownership faq',
-    'monthly website plan faq',
     'business email website',
     'web design timeline',
     'website development process',
   ],
   alternates: alternatesFor('/faq'),
-  openGraph: openGraphFor('/faq', 'Website Design FAQ', 'Answers about website costs, timelines, ownership, payments, business email and monthly website plans at WEB-IN. Once-off builds from R2,500.'),
-  twitter: twitterFor('Website Design FAQ', 'Answers about website costs, timelines, ownership, payments, business email and monthly website plans at WEB-IN.'),
+  openGraph: openGraphFor('/faq', faqTitle, faqDescription),
+  twitter: twitterFor(faqTitle, faqDescription),
 }
 
 const faqJsonLd = [
@@ -29,7 +31,7 @@ const faqJsonLd = [
     path: '/faq',
     name: 'Website design FAQ',
     description:
-      'Answers about website costs, timelines, ownership, payments, business email and monthly website plans when working with WEB-IN.',
+      'Answers about website costs, timelines, ownership, payments and business email when working with WEB-IN.',
   }),
   faqSchema(faqCategories.flatMap((category) => category.items)),
 ]
@@ -42,7 +44,7 @@ export default function FAQPage() {
       <PageHero
         eyebrow="FAQ"
         title={<>Good questions<br />deserve clear answers.</>}
-        description="Everything you need to know before starting a project with WEB-IN — from services and timelines to domains, ownership, business email, monthly website plans and what happens after you get in touch."
+        description="Everything you need to know before starting a project with WEB-IN — from services and timelines to domains, ownership, business email and what happens after you get in touch."
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'FAQ', href: '/faq' },

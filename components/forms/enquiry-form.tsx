@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { AlertCircle, CheckCircle2, Loader2, Mail, MessageCircle, Phone } from 'lucide-react'
 import {
   buildServiceOptions,
-  careServiceOptions,
   contactMethodOptions,
   domainStatusOptions,
   emailCountOptions,
@@ -17,10 +16,8 @@ import {
   STUDIO_EMAIL,
   STUDIO_WHATSAPP,
 } from '@/lib/constants'
-import { carePlans, costModel, emailShort } from '@/lib/care-plans'
-import { BLACK_FRIDAY, isBlackFridayActive, promoDealForBuild } from '@/lib/promo'
-
 const DRAFT_KEY = 'webin:enquiry-draft'
+const HELP_OPTION = 'Help managing an existing website'
 
 interface Values {
   name: string
@@ -30,7 +27,6 @@ interface Values {
   city: string
   contactMethod: string
   buildService: string
-  careService: string
   hasWebsite: string
   currentWebsite: string
   businessDescription: string
@@ -54,7 +50,6 @@ const EMPTY_VALUES: Values = {
   city: '',
   contactMethod: '',
   buildService: '',
-  careService: '',
   hasWebsite: '',
   currentWebsite: '',
   businessDescription: '',
@@ -94,7 +89,6 @@ const FIELD_ORDER: (keyof Values)[] = [
   'phone',
   'contactMethod',
   'buildService',
-  'careService',
   'hasWebsite',
   'currentWebsite',
   'businessDescription',
@@ -114,8 +108,7 @@ const FIELD_LABELS: Partial<Record<keyof Values, string>> = {
   email: 'Email',
   phone: 'Phone',
   contactMethod: 'Preferred contact method',
-  buildService: 'Website or application (once-off build)',
-  careService: 'Monthly website plan',
+  buildService: 'What you need',
   hasWebsite: 'Do you already have a website?',
   currentWebsite: 'Current website address',
   businessDescription: 'What your business does',
@@ -142,7 +135,7 @@ function normaliseKey(value: string) {
     .trim()
 }
 
-// Accepts every ?service=, ?build= and ?care= value used across the site, plus slugs.
+// Accepts every ?service= and ?build= value used across the site, plus slugs.
 const BUILD_PRESELECT: Record<string, string> = {
   'starter website': 'Starter Website',
   'business website': 'Business Website',
@@ -152,18 +145,9 @@ const BUILD_PRESELECT: Record<string, string> = {
   'website redesign': 'Website Redesign',
   'online store': 'Online Store',
   'custom web application': 'Custom Web Application',
-  'no new website': 'No new website',
-}
-
-const CARE_PRESELECT: Record<string, string> = {
-  'essential website care': 'Essential Website Care',
-  // Legacy links and form values still resolve to the renamed plan.
-  'essential web care': 'Essential Website Care',
-  'business website care': 'Business Website Care',
-  'advanced application management': 'Advanced Application Management',
-  // Retired service values now mean "recommend a plan".
-  'existing website management': 'Not sure',
-  'hosting and domain assistance': 'Not sure',
+  'help managing an existing website': HELP_OPTION,
+  // Legacy links from the old "no new website" option.
+  'no new website': HELP_OPTION,
 }
 
 function preselectFromParams(params: {
@@ -175,15 +159,15 @@ function preselectFromParams(params: {
   const serviceKey = params.service ? normaliseKey(params.service) : ''
   // Unknown values are ignored without errors.
   if (serviceKey && BUILD_PRESELECT[serviceKey]) preselect.buildService = BUILD_PRESELECT[serviceKey]
-  else if (serviceKey && CARE_PRESELECT[serviceKey]) preselect.careService = CARE_PRESELECT[serviceKey]
+  else if (serviceKey && /care|management|hosting|email/.test(serviceKey)) {
+    preselect.buildService = HELP_OPTION
+  }
   if (params.build) {
     const key = normaliseKey(params.build)
     if (BUILD_PRESELECT[key]) preselect.buildService = BUILD_PRESELECT[key]
   }
-  if (params.care) {
-    const key = normaliseKey(params.care)
-    if (CARE_PRESELECT[key]) preselect.careService = CARE_PRESELECT[key]
-  }
+  // Legacy care links map to the "help managing" option instead of erroring.
+  if (params.care && params.care.trim()) preselect.buildService = HELP_OPTION
   return preselect
 }
 
@@ -245,10 +229,6 @@ function validateField(field: keyof Values, values: Values): string {
       return values.buildService
         ? ''
         : 'Please choose a service, or select Not sure yet.'
-    case 'careService':
-      return values.careService
-        ? ''
-        : "Choose a monthly plan, or tell us you're not sure."
     case 'hasWebsite':
       return ''
     case 'currentWebsite':
@@ -285,17 +265,10 @@ function validateAll(values: Values) {
   return errors
 }
 
-// Asked when we need to know what already exists: any monthly plan, a redesign
-// or a visitor who told us up front that they already have a website.
+// Asked when we need to know what already exists: a redesign or a visitor who
+// wants help managing an existing website.
 function showsWebsiteQuestion(values: Values) {
-  const isCarePlan = careServiceOptions.some(
-    (option) => option.planId && option.value === values.careService,
-  )
-  return (
-    isCarePlan ||
-    values.buildService === 'Website Redesign' ||
-    values.buildService === 'No new website'
-  )
+  return values.buildService === 'Website Redesign' || values.buildService === HELP_OPTION
 }
 
 function Field({
@@ -381,7 +354,6 @@ function RadioCard({
   onChange,
   title,
   description,
-  price,
   tag,
   icon,
   large,
@@ -392,7 +364,6 @@ function RadioCard({
   onChange: () => void
   title: string
   description?: string
-  price?: { label: string }
   tag?: string
   icon?: ReactNode
   large?: boolean
@@ -429,12 +400,6 @@ function RadioCard({
             {tag && (
               <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                 {tag}
-              </span>
-            )}
-            {price && (
-              <span className="ml-auto whitespace-nowrap">
-                <span className="text-sm font-semibold text-navy">{price.label}</span>
-                <span className="text-xs text-muted">/month</span>
               </span>
             )}
           </span>
@@ -505,18 +470,8 @@ function EnquiryFormInner() {
     }
   }, [values, draftLoaded])
 
-  const selectedCareOption = careServiceOptions.find(
-    (option) => option.value === values.careService,
-  )
-  const selectedPlan = selectedCareOption?.planId
-    ? carePlans.find((plan) => plan.id === selectedCareOption.planId)
-    : undefined
   const websiteQuestion = showsWebsiteQuestion(values)
-  const hasBuild = Boolean(values.buildService) && values.buildService !== 'No new website'
-  const careOnly = !hasBuild && Boolean(values.careService)
-  const buildAndCare = hasBuild && Boolean(values.careService)
-  // Any eligible package selected while the campaign runs carries the deal price.
-  const promoDeal = isBlackFridayActive() ? promoDealForBuild(values.buildService) : undefined
+  const helpOnly = values.buildService === HELP_OPTION
 
   function update<K extends keyof Values>(key: K, value: Values[K]) {
     const next = { ...values, [key]: value }
@@ -524,8 +479,13 @@ function EnquiryFormInner() {
     if (key === 'hasWebsite' && value !== 'Yes') {
       next.currentWebsite = ''
     }
-    if (key === 'buildService' && value === 'No new website') {
-      next.hasWebsite = 'Yes'
+    if (key === 'buildService') {
+      if (value === HELP_OPTION) {
+        next.hasWebsite = 'Yes'
+      } else if (!showsWebsiteQuestion(next)) {
+        next.hasWebsite = ''
+        next.currentWebsite = ''
+      }
     }
     if (key === 'referral' && value !== 'Other') {
       next.referralOther = ''
@@ -539,8 +499,8 @@ function EnquiryFormInner() {
     setErrors((currentErrors) => {
       const nextErrors = { ...currentErrors }
       const revalidate: (keyof Values)[] = [key]
-      if (key === 'buildService' || key === 'careService') {
-        revalidate.push('buildService', 'careService', 'currentWebsite', 'budget')
+      if (key === 'buildService') {
+        revalidate.push('buildService', 'currentWebsite', 'budget')
       }
       if (key === 'hasWebsite') revalidate.push('currentWebsite')
       for (const field of revalidate) {
@@ -600,11 +560,7 @@ function EnquiryFormInner() {
 
     setIsSubmitting(true)
 
-    const careValue = selectedPlan
-      ? `${selectedPlan.name} \u2013 ${selectedPlan.priceLabel}/month`
-      : values.careService
-    const buildValue = values.buildService === 'No new website' ? '' : values.buildService
-    const combinedService = [buildValue, values.careService].filter(Boolean).join(' + ')
+    const combinedService = values.buildService
 
     const payload = new FormData()
     const skipped = new Set<keyof Values>([
@@ -612,7 +568,6 @@ function EnquiryFormInner() {
       'contactMethod',
       'currentWebsite',
       'buildService',
-      'careService',
     ])
     for (const key of Object.keys(EMPTY_VALUES) as (keyof Values)[]) {
       if (skipped.has(key)) continue
@@ -621,14 +576,7 @@ function EnquiryFormInner() {
     }
     payload.append('contactMethod', values.contactMethod)
     payload.append('buildService', values.buildService)
-    payload.append('careService', careValue)
     payload.append('service', combinedService)
-    payload.append('planPrice', selectedPlan ? `${selectedPlan.priceLabel}/month` : '')
-    if (promoDeal) {
-      payload.append('promo', BLACK_FRIDAY.code)
-      payload.append('promoPrice', `${promoDeal.priceLabel} once-off`)
-      payload.append('promoNormalPrice', promoDeal.normalLabel)
-    }
     if (serviceParam) {
       // Preserve the exact package the visitor came from (e.g. Starter Website).
       payload.append('requestedService', serviceParam.trim().slice(0, 100))
@@ -642,7 +590,7 @@ function EnquiryFormInner() {
     payload.append('_replyto', values.email.trim())
     payload.append(
       '_subject',
-      `${promoDeal ? `${BLACK_FRIDAY.subjectTag} ` : ''}WEB-IN enquiry: ${combinedService || 'General'} from ${values.name.trim()}`,
+      `WEB-IN enquiry: ${combinedService || 'General'} from ${values.name.trim()}`,
     )
 
     try {
@@ -655,12 +603,6 @@ function EnquiryFormInner() {
 
       try {
         window.sessionStorage.removeItem(DRAFT_KEY)
-        if (promoDeal) {
-          window.sessionStorage.setItem(
-            'webin:promo-enquiry',
-            JSON.stringify({ package: promoDeal.name, price: promoDeal.priceLabel }),
-          )
-        }
       } catch {
         // Ignore storage errors.
       }
@@ -683,13 +625,6 @@ function EnquiryFormInner() {
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-5">
-      {promoDeal && (
-        <>
-          <input type="hidden" name="promo" value={BLACK_FRIDAY.code} />
-          <input type="hidden" name="promoPrice" value={`${promoDeal.priceLabel} once-off`} />
-          <input type="hidden" name="promoNormalPrice" value={promoDeal.normalLabel} />
-        </>
-      )}
       {submitFailed && (
         <div
           role="alert"
@@ -887,12 +822,12 @@ function EnquiryFormInner() {
         <div className="grid gap-5">
           <Field
             id="enquiry-buildService"
-            label="Website or application (once-off build)"
+            label="What do you need?"
             required
             error={errors.buildService}
             helper={
               <>
-                Once-off build fee.{' '}
+                New projects are quoted once-off.{' '}
                 <a
                   href="/pricing"
                   target="_blank"
@@ -918,51 +853,6 @@ function EnquiryFormInner() {
                 </option>
               ))}
               <option value="Not sure yet">Not sure yet</option>
-            </select>
-            {promoDeal && (
-              <div className="mt-2 rounded-lg border border-promo-line bg-promo-tint px-3 py-2 text-xs leading-relaxed text-promo-strong">
-                <span className="font-semibold">{BLACK_FRIDAY.shortLabel} price:</span>{' '}
-                {promoDeal.isFrom ? 'from ' : ''}
-                {promoDeal.priceLabel} once-off{' '}
-                <s className="font-normal text-muted">{promoDeal.normalLabel}</s>. Plus your
-                monthly website plan from {carePlans[0].priceLabel}/month. We will confirm the
-                offer and your project slot in our reply.
-              </div>
-            )}
-          </Field>
-
-          <Field
-            id="enquiry-careService"
-            label="Monthly website plan"
-            required
-            error={errors.careService}
-            helper={
-              <>
-                {costModel.short}{' '}
-                <a
-                  href="/website-care-management"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-brand underline"
-                >
-                  Compare plans
-                </a>
-              </>
-            }
-          >
-            <select
-              {...fieldProps('careService')}
-              name="careService"
-              value={values.careService}
-              onChange={(event) => update('careService', event.target.value)}
-              className={inputClass}
-            >
-              <option value="">Choose a monthly plan</option>
-              {careServiceOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
             </select>
           </Field>
         </div>
@@ -1021,7 +911,7 @@ function EnquiryFormInner() {
         number="3"
         title="Your project"
         helper={
-          careOnly
+          helpOnly
             ? 'Tell us about the site and what you need help with.'
             : 'A few sentences are enough. The more context, the better the quote.'
         }
@@ -1046,12 +936,12 @@ function EnquiryFormInner() {
 
         <Field
           id="enquiry-message"
-          label={careOnly ? 'What do you need help with?' : 'Tell us about your project'}
+          label={helpOnly ? 'What do you need help with?' : 'Tell us about your project'}
           required
           error={errors.message}
           helper={
-            buildAndCare
-              ? '\u2026and tell us anything about your current website or hosting.'
+            values.buildService === 'Website Redesign'
+              ? '\u2026and tell us anything about your current website.'
               : undefined
           }
         >
@@ -1061,8 +951,8 @@ function EnquiryFormInner() {
             rows={6}
             maxLength={MAX_LENGTHS.message}
             placeholder={
-              careOnly
-                ? 'e.g. My site is slow. I need hosting and email set up. I want someone to look after my site every month.'
+              helpOnly
+                ? 'e.g. I need help updating my site, fixing a problem or keeping it maintained.'
                 : 'What should the website do for you?\nWho are your customers?\nAnything you definitely want (or don\u2019t want)?'
             }
             value={values.message}
@@ -1161,12 +1051,6 @@ function EnquiryFormInner() {
             </select>
           </Field>
 
-          {selectedPlan && (
-            <p className="self-end rounded-xl bg-blue-tint px-4 py-3 text-xs leading-relaxed text-navy">
-              {selectedPlan.name} includes {emailShort(selectedPlan)} on your domain. Extra mailboxes can be
-              quoted separately.
-            </p>
-          )}
         </div>
       </SectionCard>
 
@@ -1182,7 +1066,7 @@ function EnquiryFormInner() {
             label="What is your budget?"
             required
             error={errors.budget}
-            helper="For the once-off build, not a monthly plan."
+            helper="For the once-off build."
           >
             <select
               {...fieldProps('budget')}

@@ -128,11 +128,11 @@ export default function PrivacyPolicyPage() {
                 them.
               </p>
               <p>
-                Where your monthly website plan includes business email, mailboxes are hosted with an
-                email provider suited to the project. Information stored in those mailboxes
-                is processed by that provider under its own terms, and mailbox data remains
-                yours. We use provider access only to set up, configure and troubleshoot the
-                mailboxes within the plan&apos;s allowance.
+                Where we set up business email for a project, mailboxes are hosted with
+                an email provider suited to the project. Information stored in those
+                mailboxes is processed by that provider under its own terms, and mailbox
+                data remains yours. We use provider access only to set up, configure and
+                troubleshoot the mailboxes we are asked to manage.
               </p>
 
               <h2 id="your-rights">Your rights</h2>

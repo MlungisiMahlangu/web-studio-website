@@ -77,7 +77,7 @@ export function FaqPage({ categories }: { categories: FaqCategory[] }) {
       'colour': ['color', 'colour', 'colors', 'colours', 'palette', 'theme'],
       'money': ['money', 'price', 'cost', 'payment', 'pay', 'afford', 'budget'],
       'budget': ['budget', 'price', 'cost', 'afford', 'cheap', 'expensive', 'money'],
-      'package': ['package', 'plan', 'tier', 'option', 'deal', 'bundle'],
+      'package': ['package', 'tier', 'option', 'bundle'],
       'cancel': ['cancel', 'cancellation', 'refund', 'money back', 'stop'],
       'refund': ['refund', 'money back', 'cancel', 'cancellation', 'return'],
     }
